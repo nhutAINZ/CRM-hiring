@@ -45,7 +45,8 @@ export default function JobsView({
   onNavigateToCandidateJob,
   onOpenJobDetail,
   onNavigateToContentGen,
-  onNavigateToGroupFinder
+  onNavigateToGroupFinder,
+  onOpenSubmitCv
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('ALL');
@@ -272,16 +273,27 @@ ${jobItems.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lư
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-            <a
-              href={CTV_SUBMIT_CV_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-lg hover:shadow-xl transition-all cursor-pointer whitespace-nowrap"
-            >
-              <FileUp className="w-4 h-4 text-slate-950" />
-              <span>GỬI CV VỀ DOANH NGHIỆP</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {onOpenSubmitCv ? (
+              <button
+                type="button"
+                onClick={() => onOpenSubmitCv(null)}
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-lg hover:shadow-xl transition-all cursor-pointer whitespace-nowrap"
+              >
+                <FileUp className="w-4 h-4 text-slate-950" />
+                <span>GỬI CV VỀ DOANH NGHIỆP</span>
+              </button>
+            ) : (
+              <a
+                href={CTV_SUBMIT_CV_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-lg hover:shadow-xl transition-all cursor-pointer whitespace-nowrap"
+              >
+                <FileUp className="w-4 h-4 text-slate-950" />
+                <span>GỬI CV VỀ DOANH NGHIỆP</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
 
             <a
               href={jobSheetUrl}
@@ -664,16 +676,28 @@ ${jobItems.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lư
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
                   {/* Quick AI & Channels Tools for CTV */}
                   <div className="grid grid-cols-3 gap-1.5">
-                    <a
-                      href={CTV_SUBMIT_CV_FORM_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-center gap-1 py-2 px-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                      title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
-                    >
-                      <FileUp className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Nộp CV</span>
-                    </a>
+                    {onOpenSubmitCv ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenSubmitCv(job)}
+                        className="flex items-center justify-center gap-1 py-2 px-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                        title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
+                      >
+                        <FileUp className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Nộp CV</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={CTV_SUBMIT_CV_FORM_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-center gap-1 py-2 px-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                        title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
+                      >
+                        <FileUp className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Nộp CV</span>
+                      </a>
+                    )}
                     {onNavigateToContentGen && (
                       <button
                         onClick={() => onNavigateToContentGen(job)}
@@ -816,16 +840,28 @@ ${jobItems.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lư
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         <div className="flex items-center justify-center gap-1.5">
-                          <a
-                            href={CTV_SUBMIT_CV_FORM_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1"
-                            title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
-                          >
-                            <FileUp className="w-3 h-3 text-amber-300" />
-                            <span>Nộp CV</span>
-                          </a>
+                          {onOpenSubmitCv ? (
+                            <button
+                              type="button"
+                              onClick={() => onOpenSubmitCv(job)}
+                              className="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1"
+                              title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
+                            >
+                              <FileUp className="w-3 h-3 text-amber-300" />
+                              <span>Nộp CV</span>
+                            </button>
+                          ) : (
+                            <a
+                              href={CTV_SUBMIT_CV_FORM_URL}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1"
+                              title="Gửi CV ứng viên cho vị trí này về doanh nghiệp"
+                            >
+                              <FileUp className="w-3 h-3 text-amber-300" />
+                              <span>Nộp CV</span>
+                            </a>
+                          )}
                           <button
                             onClick={() => handleCopyJobShare(job)}
                             className="p-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900 text-blue-600 dark:text-blue-400 rounded-lg transition-colors cursor-pointer"

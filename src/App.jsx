@@ -39,6 +39,7 @@ const UpdatesModal = lazy(() => import('./components/UpdatesModal'));
 const ZaloBroadcastModal = lazy(() => import('./components/ZaloBroadcastModal'));
 const AdminAuthModal = lazy(() => import('./components/AdminAuthModal'));
 const CtvAuthModal = lazy(() => import('./components/CtvAuthModal'));
+const CtvSubmitCandidateModal = lazy(() => import('./components/CtvSubmitCandidateModal'));
 const CvAnalysisDetailModal = lazy(() => import('./components/CvAnalysisDetailModal'));
 const AiRecruiterBot = lazy(() => import('./components/AiRecruiterBot'));
 
@@ -258,6 +259,8 @@ export default function App() {
   const [cvAnalysisData, setCvAnalysisData] = useState(null);
   const [isComponentSelectorOpen, setIsComponentSelectorOpen] = useState(false);
   const [isAiBotOpen, setIsAiBotOpen] = useState(false);
+  const [isSubmitCvOpen, setIsSubmitCvOpen] = useState(false);
+  const [submitCvJob, setSubmitCvJob] = useState(null);
 
   // Deep-link auto-open for specific Job via ?jobId=... or #...?jobId=...
   useEffect(() => {
@@ -637,6 +640,10 @@ export default function App() {
                   setSelectedJobForTools(job);
                   setActiveView('group-finder');
                 }}
+                onOpenSubmitCv={(job = null) => {
+                  setSubmitCvJob(job);
+                  setIsSubmitCvOpen(true);
+                }}
               />
             </Suspense>
           )}
@@ -749,6 +756,10 @@ export default function App() {
                 onNavigateToGroupFinder={(job) => {
                   setSelectedJobForTools(job);
                   setActiveView('group-finder');
+                }}
+                onOpenSubmitCv={(job = null) => {
+                  setSubmitCvJob(job);
+                  setIsSubmitCvOpen(true);
                 }}
               />
             </Suspense>
@@ -929,6 +940,23 @@ export default function App() {
               setActiveView('table');
             }}
             onOpenEmailCandidate={handleOpenEmail}
+            onOpenSubmitCv={(job = null) => {
+              setIsJobDetailOpen(false);
+              setSubmitCvJob(job);
+              setIsSubmitCvOpen(true);
+            }}
+          />
+        )}
+
+        {isSubmitCvOpen && (
+          <CtvSubmitCandidateModal
+            isOpen={isSubmitCvOpen}
+            onClose={() => setIsSubmitCvOpen(false)}
+            jobItems={jobItems}
+            initialJob={submitCvJob}
+            currentCtv={currentCtv}
+            onSubmitCandidate={handleSubmitNewCandidate}
+            onOpenCtvAuth={() => setIsCtvAuthOpen(true)}
           />
         )}
 

@@ -18,7 +18,10 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CTV_SUBMIT_CV_FORM_URL } from '../services/sheetsService';
-import { isSafeUrl, sanitizeUrl } from '../utils/dataNormalizer';
+import {
+  validateCvSubmission,
+  buildSubmittedCandidatePayload
+} from '../utils/cvSubmissionHelper';
 
 export default function CtvSubmitCandidateModal({
   isOpen,
@@ -46,15 +49,34 @@ export default function CtvSubmitCandidateModal({
   const [notes, setNotes] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedCandidate, setSubmittedCandidate] = useState(null);
 
-  // Sync initial job and CTV
+  const resetFormFields = () => {
+    setCandidateName('');
+    setPhone('');
+    setEmail('');
+    setDesiredSalary('');
+    setStartTime('');
+    setCvUrl('');
+    setNotes('');
+    setErrorMsg('');
+    setIsSubmitting(false);
+    setSubmittedCandidate(null);
+  };
+
+  // Reset form and sync initial job when modal opens
   useEffect(() => {
-    if (initialJob) {
-      setSelectedJobId(String(initialJob.id));
-    } else if (jobItems.length > 0 && !selectedJobId) {
-      setSelectedJobId(String(jobItems[0].id));
+    if (isOpen) {
+      resetFormFields();
+      if (initialJob) {
+        setSelectedJobId(String(initialJob.id));
+      } else if (jobItems.length > 0) {
+        setSelectedJobId((prev) => prev || String(jobItems[0].id));
+      } else {
+        setSelectedJobId('');
+      }
     }
-  }, [initialJob, jobItems]);
+  }, [isOpen, initialJob, jobItems]);
 
   useEffect(() => {
     if (currentCtv?.ctvCode) {
@@ -68,60 +90,36 @@ export default function CtvSubmitCandidateModal({
 
   const handleSubmit = (e) => {
     if (e) e.preventDefault();
+    if (isSubmitting) return;
     setErrorMsg('');
 
     const effectiveCtvCode = (currentCtv?.ctvCode || ctvCodeInput || '').trim();
-    if (!effectiveCtvCode) {
-      setErrorMsg('Vui lòng nhập hoặc chọn Mã CTV để ghi nhận hoa hồng');
-      return;
-    }
-    if (!candidateName.trim()) {
-      setErrorMsg('Vui lòng nhập Họ và tên ứng viên');
-      return;
-    }
-    if (!phone.trim()) {
-      setErrorMsg('Vui lòng nhập Số điện thoại ứng viên');
-      return;
-    }
-    if (!cvUrl.trim()) {
-      setErrorMsg('Vui lòng nhập Link CV của ứng viên (Google Drive, Dropbox, TopCV...)');
-      return;
-    }
-    if (!isSafeUrl(cvUrl) || !/^https?:\/\//i.test(cvUrl.trim())) {
-      setErrorMsg('Link CV không an toàn hoặc không hợp lệ. Vui lòng nhập link bắt đầu bằng https:// hoặc http://');
+    const validation = validateCvSubmission({
+      ctvCode: effectiveCtvCode,
+      candidateName,
+      phone,
+      cvUrl
+    });
+
+    if (!validation.valid) {
+      setErrorMsg(validation.error);
       return;
     }
 
     setIsSubmitting(true);
 
-    const now = new Date();
-    const formattedTimestamp = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-    const newCandidate = {
-      id: `uv_ctv_${Date.now()}`,
-      name: candidateName.trim(),
-      ctvCode: effectiveCtvCode.toUpperCase(),
-      ctvName: currentCtv?.name || `CTV ${effectiveCtvCode}`,
-      positionCompany: selectedJob ? `${selectedJob.title} - ${selectedJob.company}` : 'Vị trí chung',
-      position: selectedJob?.title || 'Chưa chọn vị trí',
-      company: selectedJob?.company || 'FastHunt Partner',
-      desiredSalary: desiredSalary.trim() || selectedJob?.salary || 'Thỏa thuận',
-      startTime: startTime.trim() || 'Sẵn sàng ngay',
-      cvUrl: sanitizeUrl(cvUrl.trim()),
-      email: email.trim(),
-      notes: notes.trim(),
-      cvResultRaw: 'Mới tiếp nhận',
-      pvResultRaw: 'Chờ duyệt CV',
-      statusCandidate: 'Mới gửi',
-      interviewDate: '',
-      interviewTime: '',
-      interviewLocation: '',
-      onboardingDate: '',
-      onboardingSalary: '',
-      bonusDate: selectedJob?.bonus || 'Theo chính sách',
-      timestamp: formattedTimestamp,
-      isLocalSubmitted: true
-    };
+    const newCandidate = buildSubmittedCandidatePayload({
+      ctvCode: effectiveCtvCode,
+      ctvName: currentCtv?.name,
+      candidateName,
+      phone,
+      email,
+      desiredSalary,
+      startTime,
+      cvUrl: validation.normalizedCvUrl,
+      notes,
+      selectedJob
+    });
 
     try {
       confetti({
@@ -134,8 +132,8 @@ export default function CtvSubmitCandidateModal({
     setTimeout(() => {
       onSubmitCandidate(newCandidate);
       setIsSubmitting(false);
-      onClose();
-    }, 500);
+      setSubmittedCandidate(newCandidate);
+    }, 350);
   };
 
   return (
@@ -193,14 +191,69 @@ export default function CtvSubmitCandidateModal({
         </div>
 
         {/* Error message */}
-        {errorMsg && (
+        {errorMsg && !submittedCandidate && (
           <div className="mx-5 mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Form Body */}
+        {/* Success Confirmation View */}
+        {submittedCandidate ? (
+          <div className="p-6 overflow-y-auto text-center space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                Gửi CV Ứng Viên Thành Công!
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                Hồ sơ đã được ghi nhận vào hệ thống CRM FastHunt và bảo lưu hoa hồng cho mã{' '}
+                <strong className="text-blue-600 dark:text-blue-400">{submittedCandidate.ctvCode}</strong>.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-left text-xs space-y-1.5">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Ứng viên:</span>
+                <strong className="text-slate-900 dark:text-white">{submittedCandidate.name}</strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Số điện thoại:</span>
+                <strong className="text-slate-900 dark:text-white">{submittedCandidate.phone}</strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Vị trí ứng tuyển:</span>
+                <strong className="text-slate-900 dark:text-white text-right">{submittedCandidate.positionCompany}</strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Trạng thái:</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">
+                  {submittedCandidate.cvResultRaw}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={resetFormFields}
+                className="px-5 py-2.5 rounded-xl border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 font-bold text-xs cursor-pointer transition-colors"
+              >
+                + Nộp Thêm Ứng Viên Khác
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer transition-colors shadow-md shadow-blue-500/20"
+              >
+                Hoàn Tất & Đóng
+              </button>
+            </div>
+          </div>
+        ) : (
+        /* Form Body */
         <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
           {/* CTV Code (if not logged in) */}
           {!currentCtv && (
@@ -230,11 +283,15 @@ export default function CtvSubmitCandidateModal({
                 onChange={(e) => setSelectedJobId(e.target.value)}
                 className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500"
               >
-                {jobItems.map((j) => (
-                  <option key={j.id} value={j.id}>
-                    {j.title} • {j.company || 'Doanh nghiệp'} ({j.salary || 'Lương thỏa thuận'} | Thưởng: {j.bonus || '30%'})
-                  </option>
-                ))}
+                {jobItems.length === 0 ? (
+                  <option value="">-- Vị trí chung / Tự do --</option>
+                ) : (
+                  jobItems.map((j) => (
+                    <option key={j.id} value={j.id}>
+                      {j.title} • {j.company || 'Doanh nghiệp'} ({j.salary || 'Lương thỏa thuận'} | Thưởng: {j.bonus || '30%'})
+                    </option>
+                  ))
+                )}
               </select>
               <Briefcase className="w-4 h-4 text-blue-600 absolute left-3 top-3 pointer-events-none" />
             </div>
@@ -292,7 +349,7 @@ export default function CtvSubmitCandidateModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Email Ứng Viên
@@ -324,6 +381,22 @@ export default function CtvSubmitCandidateModal({
                 <DollarSign className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
               </div>
             </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Thời Gian Nhận Việc
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  placeholder="Ví dụ: Sẵn sàng ngay"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium"
+                />
+                <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+              </div>
+            </div>
           </div>
 
           {/* CV URL */}
@@ -333,7 +406,7 @@ export default function CtvSubmitCandidateModal({
             </label>
             <div className="relative">
               <input
-                type="url"
+                type="text"
                 value={cvUrl}
                 onChange={(e) => setCvUrl(e.target.value)}
                 placeholder="https://drive.google.com/file/d/... hoặc link xem CV"
@@ -383,6 +456,7 @@ export default function CtvSubmitCandidateModal({
             </button>
           </div>
         </form>
+        )}
 
         {/* Footer */}
         <div className="p-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center text-[11px] text-slate-500">

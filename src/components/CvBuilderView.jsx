@@ -583,6 +583,7 @@ ${cvData.endorsement || 'Hồ sơ đã được thẩm định sơ bộ, tác ph
       company: matchedJob?.company || 'FastHunt Tuyển Dụng',
       ctvCode: currentCtv?.ctvCode || 'CV-BUILDER',
       desiredSalary: cvData.personal.expectedSalary || matchedJob?.salary || 'Thỏa thuận',
+      startTime: cvData.personal.availability || 'Sẵn sàng ngay',
       timestamp: new Date().toLocaleDateString('vi-VN'),
       cvResultRaw: 'Pass CV',
       pvResultRaw: 'Chờ xếp lịch PV',
@@ -590,13 +591,16 @@ ${cvData.endorsement || 'Hồ sơ đã được thẩm định sơ bộ, tác ph
       interviewTime: '',
       onboardingDate: '',
       cvUrl: '',
-      notes: cvData.endorsement || cvData.summary || 'Hồ sơ được tạo từ Trình Tạo CV FastHunt.'
+      notes: cvData.endorsement || cvData.summary || 'Hồ sơ được tạo từ Trình Tạo CV FastHunt.',
+      isLocalSubmitted: true
     };
 
     onAddCandidateToSystem(newCandidate);
     setSavedSuccess(true);
     setShowPostSaveModal(true);
-    confetti({ particleCount: 45, spread: 70, origin: { y: 0.6 } });
+    try {
+      confetti({ particleCount: 45, spread: 70, origin: { y: 0.6 } });
+    } catch {}
     setTimeout(() => setSavedSuccess(false), 3000);
   };
 

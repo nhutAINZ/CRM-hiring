@@ -37,7 +37,8 @@ export default function JobDetailModal({
   candidates = [],
   onClose,
   onNavigateToCandidateJob,
-  onOpenEmailCandidate
+  onOpenEmailCandidate,
+  onOpenSubmitCv
 }) {
   const [copied, setCopied] = useState(false);
   const [copiedJdLink, setCopiedJdLink] = useState(false);
@@ -604,15 +605,26 @@ ${job.requirements ? `📝 Ghi chú yêu cầu: ${job.requirements}\n` : ''}${jo
           </a>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <a
-              href={CTV_SUBMIT_CV_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-md transition-all cursor-pointer"
-            >
-              <ExternalLink className="w-4 h-4 text-amber-300" />
-              <span>GỬI CV ỨNG VIÊN VỀ DOANH NGHIỆP</span>
-            </a>
+            {onOpenSubmitCv ? (
+              <button
+                type="button"
+                onClick={() => onOpenSubmitCv(job)}
+                className="flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-md transition-all cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-amber-300" />
+                <span>GỬI CV ỨNG VIÊN VỀ DOANH NGHIỆP</span>
+              </button>
+            ) : (
+              <a
+                href={CTV_SUBMIT_CV_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-md transition-all cursor-pointer"
+              >
+                <ExternalLink className="w-4 h-4 text-amber-300" />
+                <span>GỬI CV ỨNG VIÊN VỀ DOANH NGHIỆP</span>
+              </a>
+            )}
 
             <button
               onClick={handleCopyShare}
