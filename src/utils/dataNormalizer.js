@@ -548,3 +548,41 @@ export const fastSortCandidates = (candidates = [], sortField = 'timestamp', sor
   });
 };
 
+const INACTIVE_JOB_KEYWORDS = [
+  'tạm ngưng', 'tam ngung',
+  'tạm dừng', 'tam dung',
+  'ngừng tuyển', 'ngung tuyen',
+  'ngưng tuyển', 'ngung tuyen',
+  'ngừng', 'ngưng',
+  'đã đóng', 'da dong',
+  'hết hạn', 'het han',
+  'đủ người', 'du nguoi',
+  'paused', 'closed', 'close',
+  'inactive', 'on hold', 'stop',
+  'cancel', 'hủy'
+];
+
+/**
+ * Returns true if a job is currently active (not paused, stopped, or closed).
+ * @param {Object} job
+ * @returns {boolean}
+ */
+export const isActiveJob = (job) => {
+  if (!job) return false;
+  const st = String(job.status || '').toLowerCase().trim();
+  if (!st) return true;
+  if (INACTIVE_JOB_KEYWORDS.some((kw) => st.includes(kw))) return false;
+  if (st === 'đóng' || st === 'dong' || st === 'off' || st === 'full') return false;
+  return true;
+};
+
+/**
+ * Filters a job list to exclude paused, stopped, or closed jobs.
+ * @param {Array} jobs
+ * @returns {Array}
+ */
+export const filterActiveJobs = (jobs = []) => {
+  if (!Array.isArray(jobs) || jobs.length === 0) return [];
+  return jobs.filter(isActiveJob);
+};
+

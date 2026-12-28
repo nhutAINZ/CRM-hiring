@@ -64,11 +64,12 @@ describe('Unit Tests: Frontend Design, Royal Blue Theme, Dark Mode & Watermark S
     assert.ok(sidebarContent.includes('Giao diện Tối'), 'Sidebar must show mode label/title');
   });
 
-  it('should verify CtvDashboardView has Royal Blue hero banner and clean white styling', () => {
+  it('should verify CtvDashboardView has clean Job Board hero banner and tracking section', () => {
     const ctvContent = fs.readFileSync(ctvDashboardPath, 'utf-8');
     
-    assert.ok(ctvContent.includes('from-blue-600 via-blue-700 to-blue-900'), 'Hero banner must use Royal Blue gradient');
-    assert.ok(ctvContent.includes('bg-white text-blue-700'), 'CTA button must be crisp white with royal blue text');
+    assert.ok(ctvContent.includes('from-emerald-50/90 via-white'), 'Hero banner must use clean light-first Job Board gradient');
+    assert.ok(ctvContent.includes('Tìm Việc Ngay'), 'Hero search bar CTA must be present');
+    assert.ok(ctvContent.includes('Gửi Tệp / Link CV Ngay'), 'Floating Upload CV card must be present');
     assert.ok(ctvContent.includes('Hồ Sơ Ứng Viên & Tiến Độ Hoa Hồng Của Tôi'), 'Candidate tracker title must be present');
   });
 });

@@ -37,6 +37,7 @@ import confetti from 'canvas-confetti';
 import { CTV_SUBMIT_CV_FORM_URL } from '../services/sheetsService';
 import { getDirectJdUrl } from '../services/zcaBotService';
 import { auditJobDescription } from '../services/vnLaborLawService';
+import { filterActiveJobs } from '../utils/dataNormalizer';
 
 export default function JobsView({
   jobItems = [],
@@ -68,42 +69,45 @@ export default function JobsView({
     return map;
   }, [candidates]);
 
+  // Only display active jobs (exclude paused / stopped / closed)
+  const activeJobs = useMemo(() => filterActiveJobs(jobItems), [jobItems]);
+
   // Unique taxonomy options
   const statusOptions = useMemo(() => {
     const set = new Set();
-    jobItems.forEach((j) => {
+    activeJobs.forEach((j) => {
       if (j.status) set.add(j.status.trim().toUpperCase());
     });
     return Array.from(set).sort();
-  }, [jobItems]);
+  }, [activeJobs]);
 
   const industryOptions = useMemo(() => {
     const set = new Set();
-    jobItems.forEach((j) => {
+    activeJobs.forEach((j) => {
       if (j.industry && j.industry !== 'Khác') set.add(j.industry.trim());
     });
     return Array.from(set).sort();
-  }, [jobItems]);
+  }, [activeJobs]);
 
   const locationOptions = useMemo(() => {
     const set = new Set();
-    jobItems.forEach((j) => {
+    activeJobs.forEach((j) => {
       if (j.location) set.add(j.location.trim());
     });
     return Array.from(set).sort();
-  }, [jobItems]);
+  }, [activeJobs]);
 
   const companyOptions = useMemo(() => {
     const set = new Set();
-    jobItems.forEach((j) => {
+    activeJobs.forEach((j) => {
       if (j.company) set.add(j.company.trim());
     });
     return Array.from(set).sort();
-  }, [jobItems]);
+  }, [activeJobs]);
 
   // Filtered Job List
   const filteredJobs = useMemo(() => {
-    return jobItems.filter((job) => {
+    return activeJobs.filter((job) => {
       // 1. Search Query Filter
       if (searchTerm) {
         const q = searchTerm.toLowerCase().trim();
@@ -143,17 +147,17 @@ export default function JobsView({
 
       return true;
     });
-  }, [jobItems, searchTerm, selectedStatus, selectedIndustry, selectedLocation, selectedCompany]);
+  }, [activeJobs, searchTerm, selectedStatus, selectedIndustry, selectedLocation, selectedCompany]);
 
   // Key KPI stats
-  const totalJobs = jobItems.length;
+  const totalJobs = activeJobs.length;
   const urgentJobsCount = useMemo(() => {
-    return jobItems.filter((j) => (j.status || '').toUpperCase().includes('GẤP')).length;
-  }, [jobItems]);
+    return activeJobs.filter((j) => (j.status || '').toUpperCase().includes('GẤP')).length;
+  }, [activeJobs]);
 
   const newJobsCount = useMemo(() => {
-    return jobItems.filter((j) => (j.status || '').toUpperCase().includes('MỚI') || (j.status || '').toUpperCase() === 'MỚI').length;
-  }, [jobItems]);
+    return activeJobs.filter((j) => (j.status || '').toUpperCase().includes('MỚI') || (j.status || '').toUpperCase() === 'MỚI').length;
+  }, [activeJobs]);
 
   const distinctCompaniesCount = companyOptions.length;
 
@@ -229,12 +233,12 @@ ${job.requirements ? `📝 Yêu cầu: ${job.requirements}\n` : ''}${job.jdFile 
 
   const handleCopyAllJobsSummary = () => {
     const text = `🔥 [BẢNG TỔNG HỢP JOBS TUYỂN DỤNG & BONUS CTV - FASTHUNT RECO] 🔥
-📊 Tổng số vị trí đang mở: ${jobItems.length} Jobs
+📊 Tổng số vị trí đang mở: ${activeJobs.length} Jobs
 🏢 Doanh nghiệp tuyển dụng: ${distinctCompaniesCount} Doanh nghiệp
 🔗 Link Google Sheet Job Toàn Hệ Thống: ${jobSheetUrl}
 
 Danh sách các vị trí tiêu biểu:
-${jobItems.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lương: ${j.salary} - Bonus CTV: ${j.bonus}`).join('\n')}
+${activeJobs.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lương: ${j.salary} - Bonus CTV: ${j.bonus}`).join('\n')}
 ... và còn nhiều vị trí hấp dẫn khác!`;
 
     navigator.clipboard.writeText(text);
@@ -427,11 +431,11 @@ ${jobItems.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - Lư
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
-            Tất cả ({jobItems.length})
+            Tất cả ({activeJobs.length})
           </button>
 
           {statusOptions.map((st, idx) => {
-            const count = jobItems.filter((j) => (j.status || '').trim().toUpperCase() === st).length;
+            const count = activeJobs.filter((j) => (j.status || '').trim().toUpperCase() === st).length;
             const isSelected = selectedStatus === st;
             const isUrgent = st.includes('GẤP');
             const isNew = st.includes('MỚI');

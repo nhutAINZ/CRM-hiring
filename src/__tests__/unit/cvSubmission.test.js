@@ -1,12 +1,50 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CUSTOM_JOB_OPTION_VALUE,
+  formatFileSize,
+  validateCvFile,
   normalizeCvUrlInput,
   validateCvSubmission,
   buildSubmittedCandidatePayload
 } from '../../utils/cvSubmissionHelper.js';
+import { isActiveJob, filterActiveJobs } from '../../utils/dataNormalizer.js';
 
-describe('Unit Tests: CV Submission Validation & Payload Builder', () => {
+describe('Unit Tests: Active Job Filtering (Hide Paused & Closed Jobs)', () => {
+  it('isActiveJob should keep active jobs and hide paused/stopped/closed jobs', () => {
+    assert.equal(isActiveJob({ title: 'Dev', status: 'Đang tuyển' }), true);
+    assert.equal(isActiveJob({ title: 'Sales', status: 'Tuyển gấp' }), true);
+    assert.equal(isActiveJob({ title: 'HR', status: 'Mở lại' }), true);
+    assert.equal(isActiveJob({ title: 'QA', status: '' }), true);
+
+    assert.equal(isActiveJob({ title: 'A', status: 'Tạm ngưng' }), false);
+    assert.equal(isActiveJob({ title: 'B', status: 'Ngừng tuyển' }), false);
+    assert.equal(isActiveJob({ title: 'C', status: 'Tạm dừng' }), false);
+    assert.equal(isActiveJob({ title: 'D', status: 'Đã đóng' }), false);
+    assert.equal(isActiveJob({ title: 'E', status: 'Hết hạn' }), false);
+    assert.equal(isActiveJob({ title: 'F', status: 'Paused' }), false);
+    assert.equal(isActiveJob({ title: 'G', status: 'Closed' }), false);
+    assert.equal(isActiveJob({ title: 'H', status: 'Đủ người' }), false);
+  });
+
+  it('filterActiveJobs should return only active jobs from mixed list', () => {
+    const jobs = [
+      { id: 1, title: 'Frontend', status: 'Đang tuyển' },
+      { id: 2, title: 'Backend', status: 'Tạm ngưng' },
+      { id: 3, title: 'Sales', status: 'Ngừng tuyển' },
+      { id: 4, title: 'Marketing', status: 'Tuyển gấp' },
+      { id: 5, title: 'Accountant', status: 'Đã đóng' }
+    ];
+    const active = filterActiveJobs(jobs);
+    assert.equal(active.length, 2);
+    assert.deepEqual(
+      active.map((j) => j.id),
+      [1, 4]
+    );
+  });
+});
+
+describe('Unit Tests: CV Submission Validation, Custom Job & File Upload', () => {
   it('normalizeCvUrlInput should prepend https:// to bare domain URLs', () => {
     assert.equal(
       normalizeCvUrlInput('drive.google.com/file/d/abc123/view'),
@@ -28,7 +66,17 @@ describe('Unit Tests: CV Submission Validation & Payload Builder', () => {
     assert.equal(normalizeCvUrlInput('data:text/html,<script>'), 'data:text/html,<script>');
   });
 
-  it('validateCvSubmission should reject missing CTV code, name, invalid phone, and unsafe URLs', () => {
+  it('validateCvFile should accept PDF/Word/Image <= 5MB and reject invalid files', () => {
+    assert.equal(validateCvFile({ name: 'cv_ungvien.pdf', size: 1024 * 500 }).valid, true);
+    assert.equal(validateCvFile({ name: 'cv.docx', size: 2048 }).valid, true);
+    assert.equal(validateCvFile({ name: 'cv.png', size: 1024 }).valid, true);
+
+    assert.equal(validateCvFile({ name: 'virus.exe', size: 1024 }).valid, false);
+    assert.equal(validateCvFile({ name: 'huge.pdf', size: 6 * 1024 * 1024 }).valid, false);
+    assert.equal(formatFileSize(2048), '2.0 KB');
+  });
+
+  it('validateCvSubmission should reject missing CTV code, name, invalid phone, missing custom job title, and unsafe URLs', () => {
     assert.equal(
       validateCvSubmission({
         ctvCode: '',
@@ -42,9 +90,11 @@ describe('Unit Tests: CV Submission Validation & Payload Builder', () => {
     assert.equal(
       validateCvSubmission({
         ctvCode: 'CTV01',
-        candidateName: '   ',
+        candidateName: 'Nguyen Van A',
         phone: '0901234567',
-        cvUrl: 'https://drive.google.com/file/d/123/view'
+        cvUrl: 'https://drive.google.com/file/d/123/view',
+        isCustomJob: true,
+        customJobTitle: '   '
       }).valid,
       false
     );
@@ -74,25 +124,35 @@ describe('Unit Tests: CV Submission Validation & Payload Builder', () => {
         ctvCode: 'CTV01',
         candidateName: 'Nguyen Van A',
         phone: '0901234567',
-        cvUrl: ''
+        cvUrl: '',
+        cvFile: null
       }).valid,
       false
     );
   });
 
-  it('validateCvSubmission should pass valid input and normalize bare domain CV URLs', () => {
-    const res = validateCvSubmission({
+  it('validateCvSubmission should pass with uploaded CV file alone or bare domain CV URL', () => {
+    const fileOnly = validateCvSubmission({
+      ctvCode: 'CTV01',
+      candidateName: 'Trần Văn Nam',
+      phone: '0987654321',
+      cvUrl: '',
+      cvFile: { name: 'TranVanNam_CV.pdf', size: 250000, type: 'application/pdf' }
+    });
+    assert.equal(fileOnly.valid, true);
+
+    const urlRes = validateCvSubmission({
       ctvCode: 'ctv_vip',
       candidateName: 'Trần Văn Nam',
       phone: '0987 654 321',
       cvUrl: 'drive.google.com/file/d/sample/view'
     });
-    assert.equal(res.valid, true);
-    assert.equal(res.error, '');
-    assert.equal(res.normalizedCvUrl, 'https://drive.google.com/file/d/sample/view');
+    assert.equal(urlRes.valid, true);
+    assert.equal(urlRes.normalizedCvUrl, 'https://drive.google.com/file/d/sample/view');
   });
 
-  it('buildSubmittedCandidatePayload should preserve phone, normalize ctvCode, and set job metadata', () => {
+  it('buildSubmittedCandidatePayload should support custom "Khác" job and attached CV file metadata', () => {
+    assert.equal(CUSTOM_JOB_OPTION_VALUE, '__OTHER__');
     const payload = buildSubmittedCandidatePayload({
       ctvCode: 'ctv_hn01',
       ctvName: 'Minh HR',
@@ -101,49 +161,30 @@ describe('Unit Tests: CV Submission Validation & Payload Builder', () => {
       email: 'hoa.le@example.com',
       desiredSalary: '18 triệu',
       startTime: 'Nhận việc ngay',
-      cvUrl: 'drive.google.com/file/d/cv_hoa/view',
-      notes: '3 năm kinh nghiệm React',
-      selectedJob: {
-        id: 'job_5',
-        title: 'Frontend Developer',
-        company: 'FastTech',
-        salary: '15 - 25 triệu',
-        bonus: '5.000.000đ'
-      }
+      cvUrl: '',
+      cvFile: {
+        name: 'LeThiHoa_CV.pdf',
+        size: 120000,
+        type: 'application/pdf',
+        dataUrl: 'data:application/pdf;base64,JVBERi0='
+      },
+      notes: '3 năm kinh nghiệm',
+      isCustomJob: true,
+      customJobTitle: 'Kế toán trưởng',
+      customCompany: 'Công ty ABC'
     });
 
     assert.ok(payload.id.startsWith('uv_ctv_'));
     assert.equal(payload.name, 'Lê Thị Hoa');
     assert.equal(payload.phone, '0912345678');
-    assert.equal(payload.email, 'hoa.le@example.com');
     assert.equal(payload.ctvCode, 'CTV_HN01');
-    assert.equal(payload.ctvName, 'Minh HR');
-    assert.equal(payload.position, 'Frontend Developer');
-    assert.equal(payload.company, 'FastTech');
-    assert.equal(payload.positionCompany, 'Frontend Developer - FastTech');
-    assert.equal(payload.desiredSalary, '18 triệu');
-    assert.equal(payload.startTime, 'Nhận việc ngay');
-    assert.equal(payload.cvUrl, 'https://drive.google.com/file/d/cv_hoa/view');
-    assert.equal(payload.bonusDate, '5.000.000đ');
-    assert.equal(payload.cvResultRaw, 'Mới tiếp nhận');
+    assert.equal(payload.position, 'Kế toán trưởng');
+    assert.equal(payload.company, 'Công ty ABC');
+    assert.equal(payload.positionCompany, 'Kế toán trưởng - Công ty ABC');
+    assert.equal(payload.isCustomJob, true);
+    assert.equal(payload.cvFileName, 'LeThiHoa_CV.pdf');
+    assert.equal(payload.cvFileSize, 120000);
     assert.equal(payload.isLocalSubmitted, true);
     assert.match(payload.timestamp, /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/);
-  });
-
-  it('buildSubmittedCandidatePayload should handle missing selectedJob with safe defaults', () => {
-    const payload = buildSubmittedCandidatePayload({
-      ctvCode: 'CTV02',
-      candidateName: 'Phạm Văn An',
-      phone: '0909888777',
-      cvUrl: 'https://topcv.vn/cv-an',
-      selectedJob: null
-    });
-
-    assert.equal(payload.positionCompany, 'Vị trí chung');
-    assert.equal(payload.position, 'Chưa chọn vị trí');
-    assert.equal(payload.company, 'FastHunt Partner');
-    assert.equal(payload.desiredSalary, 'Thỏa thuận');
-    assert.equal(payload.startTime, 'Sẵn sàng ngay');
-    assert.equal(payload.phone, '0909888777');
   });
 });

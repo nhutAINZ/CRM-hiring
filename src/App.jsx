@@ -82,7 +82,8 @@ import {
   normalizeCvResult,
   normalizePvResult,
   exportCandidatesToCsv,
-  twoPointerFilter
+  twoPointerFilter,
+  filterActiveJobs
 } from './utils/dataNormalizer';
 
 export default function App() {
@@ -395,6 +396,9 @@ export default function App() {
     return Array.from(set).sort();
   }, [candidates]);
 
+  // Active jobs only (exclude paused / stopped / closed jobs across all views)
+  const activeJobItems = useMemo(() => filterActiveJobs(jobItems), [jobItems]);
+
   // Filtered Candidates list
   const filteredCandidates = useMemo(() => {
     return twoPointerFilter(candidates, (c) => {
@@ -507,7 +511,7 @@ export default function App() {
         setActiveView={setActiveView}
         candidateCount={candidates.length}
         urgentCount={globalMetrics.urgentCandidates.length}
-        jobCount={jobItems.length}
+        jobCount={activeJobItems.length}
         jobSheetUrl={jobSheetUrl}
         collapsed={sidebarCollapsed}
         setCollapsed={setSidebarCollapsed}
@@ -585,7 +589,7 @@ export default function App() {
           {activeView === 'ctv-dashboard' && (
             <Suspense fallback={<ViewLoadingFallback title="Đang tải Cổng CTV Thông Minh..." />}>
               <CtvDashboardView
-                jobItems={jobItems}
+                jobItems={activeJobItems}
                 candidates={candidates}
                 ctvItems={ctvItems}
                 currentCtv={currentCtv}
@@ -617,7 +621,7 @@ export default function App() {
             <Suspense fallback={<ViewLoadingFallback title="Đang tải Trình Tạo CV Ứng Viên..." />}>
               <CvBuilderView
                 onAddCandidateToSystem={handleSubmitNewCandidate}
-                jobItems={jobItems}
+                jobItems={activeJobItems}
                 currentCtv={currentCtv}
                 onNavigateToTable={() => {
                   if (!isAdmin) {
@@ -734,7 +738,7 @@ export default function App() {
           {activeView === 'jobs' && (
             <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Sách Việc Làm..." />}>
               <JobsView
-                jobItems={jobItems}
+                jobItems={activeJobItems}
                 candidates={candidates}
                 jobSheetUrl={jobSheetUrl}
                 onNavigateToCandidateJob={(jobTitle) => {
@@ -952,7 +956,7 @@ export default function App() {
           <CtvSubmitCandidateModal
             isOpen={isSubmitCvOpen}
             onClose={() => setIsSubmitCvOpen(false)}
-            jobItems={jobItems}
+            jobItems={activeJobItems}
             initialJob={submitCvJob}
             currentCtv={currentCtv}
             onSubmitCandidate={handleSubmitNewCandidate}
@@ -1055,7 +1059,7 @@ export default function App() {
         setActiveView={setActiveView}
         candidateCount={candidates.length}
         urgentCount={globalMetrics.urgentCandidates.length}
-        jobCount={jobItems.length}
+        jobCount={activeJobItems.length}
         onOpenComponentSelector={() => setIsComponentSelectorOpen(true)}
         onOpenAiBot={() => setIsAiBotOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}
@@ -1074,7 +1078,7 @@ export default function App() {
         setActiveView={setActiveView}
         candidateCount={candidates.length}
         urgentCount={globalMetrics.urgentCandidates.length}
-        jobCount={jobItems.length}
+        jobCount={activeJobItems.length}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenTemplates={() => setIsTemplateEditorOpen(true)}
         onExportCsv={handleExportCsv}
@@ -1101,7 +1105,7 @@ export default function App() {
         setActiveView={setActiveView}
         candidateCount={candidates.length}
         urgentCount={globalMetrics.urgentCandidates.length}
-        jobCount={jobItems.length}
+        jobCount={activeJobItems.length}
         onOpenMobileMenu={() => setMobileDrawerOpen(true)}
         onOpenComponentSelector={() => setIsComponentSelectorOpen(true)}
         isAdmin={isAdmin}
