@@ -250,28 +250,25 @@ ${activeJobs.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - L
   return (
     <div className="space-y-6 animate-fade-in">
 
-      {/* ── 1. Clean Light-First Job Board Header ── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/70 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 p-6 sm:p-8 text-slate-900 dark:text-white border border-emerald-200/70 dark:border-slate-800 shadow-lg shadow-emerald-900/5">
-        <div className="absolute -right-12 -top-12 h-72 w-72 rounded-full bg-emerald-200/35 dark:bg-emerald-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute right-1/3 bottom-0 h-48 w-48 rounded-full bg-sky-200/35 dark:bg-blue-500/10 blur-2xl pointer-events-none" />
-
+      {/* ── 1. Calm Executive Job Board Header (Low-Glare Slate & Muted Indigo) ── */}
+      <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100/90 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 uppercase tracking-wider border border-emerald-200 dark:border-emerald-800/60">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase tracking-wider border border-slate-200 dark:border-slate-700">
                 ⭐ Bảng Tin &amp; Link Jobs Tuyển Dụng
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-rose-500" />
                 <span>{urgentJobsCount} Vị trí Tuyển Gấp</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
               Bảng Tổng Hợp Vị Trí Tuyển Dụng &amp; Bonus CTV
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
               Dữ liệu đồng bộ trực tiếp thời gian thực từ Google Sheet Jobs. Chỉ hiển thị các vị trí đang tuyển mở, kèm chế độ hoa hồng (Bonus), mức lương và link chia sẻ CTV.
             </p>
           </div>
@@ -281,9 +278,9 @@ ${activeJobs.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - L
               <button
                 type="button"
                 onClick={() => onOpenSubmitCv(null)}
-                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-md shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap"
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap"
               >
-                <FileUp className="w-4 h-4 text-amber-300" />
+                <FileUp className="w-4 h-4" />
                 <span>GỬI CV VỀ DOANH NGHIỆP</span>
               </button>
             ) : (
@@ -291,9 +288,9 @@ ${activeJobs.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - L
                 href={CTV_SUBMIT_CV_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-md shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap"
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap"
               >
-                <FileUp className="w-4 h-4 text-amber-300" />
+                <FileUp className="w-4 h-4" />
                 <span>GỬI CV VỀ DOANH NGHIỆP</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -303,62 +300,62 @@ ${activeJobs.slice(0, 10).map((j, i) => `${i + 1}. [${j.company}] ${j.title} - L
               href={jobSheetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer whitespace-nowrap"
+              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap"
             >
-              <ExternalLink className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <ExternalLink className="w-4 h-4 text-slate-500 dark:text-slate-400" />
               <span>Mở Google Sheet Jobs</span>
             </a>
 
             <button
               onClick={handleCopyAllJobsSummary}
-              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer whitespace-nowrap"
+              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap"
               title="Copy toàn bộ danh sách jobs để gửi Zalo / Telegram"
             >
-              {copiedId === 'ALL_JOBS' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+              {copiedId === 'ALL_JOBS' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-slate-500" />}
               <span>{copiedId === 'ALL_JOBS' ? 'Đã Copy Bản Tin!' : 'Copy Bản Tin CTV'}</span>
             </button>
           </div>
         </div>
 
         {/* Quick KPI Bar */}
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 mt-5 border-t border-emerald-200/60 dark:border-slate-800">
-          <div className="bg-white/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-            <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl text-indigo-600 dark:text-indigo-400 border border-slate-200/80 dark:border-slate-700 flex-shrink-0">
               <Briefcase className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang Tuyển Mở</p>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{totalJobs} Jobs</p>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang Tuyển Mở</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{totalJobs} Jobs</p>
             </div>
           </div>
 
-          <div className="bg-white/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-            <div className="p-2.5 bg-rose-50 dark:bg-rose-950/60 rounded-xl text-rose-600 dark:text-rose-400 flex-shrink-0">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl text-rose-600 dark:text-rose-400 border border-slate-200/80 dark:border-slate-700 flex-shrink-0">
               <Flame className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang Tuyển Gấp</p>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{urgentJobsCount} Vị trí</p>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang Tuyển Gấp</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{urgentJobsCount} Vị trí</p>
             </div>
           </div>
 
-          <div className="bg-white/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-            <div className="p-2.5 bg-amber-50 dark:bg-amber-950/60 rounded-xl text-amber-600 dark:text-amber-400 flex-shrink-0">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl text-amber-600 dark:text-amber-400 border border-slate-200/80 dark:border-slate-700 flex-shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Vị Trí Mới Mở</p>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{newJobsCount} Jobs Mới</p>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Vị Trí Mới Mở</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{newJobsCount} Jobs Mới</p>
             </div>
           </div>
 
-          <div className="bg-white/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3 shadow-2xs">
-            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/60 rounded-xl text-blue-600 dark:text-blue-400 flex-shrink-0">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl p-3.5 flex items-center gap-3">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 flex-shrink-0">
               <Building className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Doanh Nghiệp</p>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{distinctCompaniesCount} Đối tác</p>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Doanh Nghiệp</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{distinctCompaniesCount} Đối tác</p>
             </div>
           </div>
         </div>

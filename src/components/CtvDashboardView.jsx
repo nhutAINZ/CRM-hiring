@@ -292,39 +292,35 @@ function CtvDashboardView({
 
   return (
     <div className="space-y-8 animate-fade-in pb-16">
-      {/* 🌟 1. MODERN JOB BOARD HERO (Light-First Emerald/Slate Aesthetic + Dark Mode Support) */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/70 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 text-slate-900 dark:text-white p-6 sm:p-8 md:p-10 border border-emerald-200/70 dark:border-slate-800 shadow-lg shadow-emerald-900/5">
-        {/* Subtle ambient lighting mesh */}
-        <div className="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-emerald-200/35 dark:bg-emerald-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute left-1/3 -bottom-16 w-72 h-72 rounded-full bg-sky-200/35 dark:bg-blue-600/10 blur-3xl pointer-events-none" />
-
+      {/* 🌟 1. CALM EXECUTIVE JOB BOARD HERO (Low-Glare Slate & Muted Indigo) */}
+      <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 sm:p-8 md:p-10 border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           {/* Left: Headline, Inline Job Search Bar & Trending Keywords */}
           <div className="flex-1 max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/70 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Cổng Tuyển Dụng & Hoa Hồng CTV FastHunt • Realtime</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
+              <span>Cổng Tuyển Dụng &amp; Hoa Hồng CTV FastHunt • Realtime</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-slate-900 dark:text-white">
-              Tìm Ứng Viên & Việc Làm <br className="hidden sm:inline" />
-              <span className="text-emerald-600 dark:text-emerald-400">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+              Tìm Ứng Viên &amp; Việc Làm <br className="hidden sm:inline" />
+              <span className="text-indigo-600 dark:text-indigo-400">
                 Phù Hợp Nhất Cho Bạn
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal max-w-2xl">
-              Kết nối ứng viên tài năng đến hàng chục doanh nghiệp uy tín. Nhận thưởng nóng & hoa hồng lên đến{' '}
-              <strong className="text-emerald-700 dark:text-emerald-300 font-bold">1.200.000₫ – 30% lương onboard</strong>.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal max-w-2xl">
+              Kết nối ứng viên tài năng đến hàng chục doanh nghiệp uy tín. Nhận thưởng nóng &amp; hoa hồng lên đến{' '}
+              <strong className="text-slate-900 dark:text-slate-200 font-semibold">1.200.000₫ – 30% lương onboard</strong>.
             </p>
 
-            {/* Job Board Search Bar (Inspired by Modern Job Board Template) */}
+            {/* Job Board Search Bar */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 scrollToSection('section-jobs');
               }}
-              className="p-2 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-md shadow-slate-900/5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+              className="p-2 rounded-2xl bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
             >
               <div className="relative flex-1">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -333,7 +329,7 @@ function CtvDashboardView({
                   value={heroKeyword}
                   onChange={(e) => setHeroKeyword(e.target.value)}
                   placeholder="Vị trí tuyển dụng, từ khóa, công ty..."
-                  className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
                 />
               </div>
 
@@ -344,13 +340,13 @@ function CtvDashboardView({
                   value={heroLocation}
                   onChange={(e) => setHeroLocation(e.target.value)}
                   placeholder="Khu vực / Thành phố"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
                 />
               </div>
 
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/25 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
               >
                 <Search className="w-4 h-4" />
                 <span>Tìm Việc Ngay</span>
@@ -359,7 +355,7 @@ function CtvDashboardView({
 
             {/* Trending Keywords */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-semibold text-slate-500 dark:text-slate-400 mr-1">Từ khóa nổi bật:</span>
+              <span className="font-medium text-slate-500 dark:text-slate-400 mr-1">Từ khóa nổi bật:</span>
               {['Sales', 'Marketing', 'IT', 'Kế toán', 'HR', 'Video Editor'].map((kw) => (
                 <button
                   key={kw}
@@ -368,9 +364,9 @@ function CtvDashboardView({
                     setHeroKeyword(kw === heroKeyword ? '' : kw);
                     scrollToSection('section-jobs');
                   }}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${heroKeyword === kw
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700'
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-all cursor-pointer ${heroKeyword === kw
+                      ? 'bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:border-indigo-600'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                 >
                   {kw}
@@ -383,7 +379,7 @@ function CtvDashboardView({
                     setHeroKeyword('');
                     setHeroLocation('');
                   }}
-                  className="px-2 py-1 text-[11px] font-bold text-rose-600 hover:underline cursor-pointer"
+                  className="px-2 py-1 text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
                 >
                   Xóa lọc
                 </button>
@@ -398,9 +394,9 @@ function CtvDashboardView({
                   setIsSubmitModalOpen(true);
                   triggerCelebration();
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2 cursor-pointer"
               >
-                <FileUp className="w-4 h-4 text-amber-300" />
+                <FileUp className="w-4 h-4" />
                 <span>NỘP CV ỨNG VIÊN MỚI</span>
               </button>
 
@@ -412,12 +408,12 @@ function CtvDashboardView({
                     scrollToSection('section-cv-builder');
                   }
                 }}
-                className="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 font-bold text-xs sm:text-sm shadow-xs transition-all transform hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer"
                 title="Tạo hồ sơ CV ứng viên đẹp mắt chuẩn ATS"
               >
-                <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <FileText className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                 <span>Tạo CV Ứng Viên</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-emerald-600 text-white">
+                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                   MỚI
                 </span>
               </button>
@@ -430,17 +426,17 @@ function CtvDashboardView({
                     onOpenCtvAuth();
                   }
                 }}
-                className="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer"
               >
-                <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Users className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>{activeCtvCode ? `Hồ Sơ Của Tôi (${myCandidates.length})` : 'Tra Cứu CV'}</span>
               </button>
 
               <button
                 onClick={() => onNavigateToJobs && onNavigateToJobs()}
-                className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer"
               >
-                <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Briefcase className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>{activeJobs.length} Jobs Đang Tuyển</span>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
               </button>
@@ -449,27 +445,27 @@ function CtvDashboardView({
 
           {/* Right: Floating Quick CV Upload Card + Personal CTV Identity Box */}
           <div className="w-full lg:w-80 shrink-0 space-y-3">
-            {/* Floating "Upload Your CV" Quick Action Card (from Job Board Template) */}
+            {/* Quick Action Card */}
             <button
               type="button"
               onClick={() => {
                 setSelectedJobForSubmit(null);
                 setIsSubmitModalOpen(true);
               }}
-              className="w-full text-left p-4 rounded-2xl bg-white dark:bg-slate-800/95 border border-emerald-200/80 dark:border-slate-700 shadow-lg shadow-emerald-900/5 hover:border-emerald-400 hover:-translate-y-0.5 transition-all flex items-center gap-3.5 cursor-pointer group"
+              className="w-full text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all flex items-center gap-3.5 cursor-pointer group"
             >
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/50 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Upload className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                <Upload className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold text-slate-900 dark:text-white">
                   Gửi Tệp / Link CV Ngay
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Chỉ mất vài giây • Lưu trực tiếp &amp; Google Drive
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 shrink-0 transition-colors" />
             </button>
             {currentCtv ? (
               <div className="p-5 rounded-2xl bg-white/95 dark:bg-slate-850/95 border border-white/40 dark:border-slate-700/80 shadow-2xl backdrop-blur-md space-y-3.5 text-slate-800 dark:text-white">
