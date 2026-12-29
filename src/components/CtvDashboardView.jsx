@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, memo } from 'react';
 import {
   Briefcase,
   Flame,
@@ -48,14 +48,14 @@ import CtvReferralKit from './CtvReferralKit';
 import CtvLeaderboard from './CtvLeaderboard';
 import CtvUpcomingInterviews from './CtvUpcomingInterviews';
 
-export default function CtvDashboardView({
+function CtvDashboardView({
   jobItems = [],
   candidates = [],
   ctvItems = [],
   currentCtv = null,
-  onOpenCtvAuth = () => {},
-  onLogoutCtv = () => {},
-  onSubmitCandidate = () => {},
+  onOpenCtvAuth = () => { },
+  onLogoutCtv = () => { },
+  onSubmitCandidate = () => { },
   onNavigateToJobs,
   onNavigateToContentGen,
   onNavigateToGroupFinder,
@@ -268,7 +268,7 @@ export default function CtvDashboardView({
         spread: 60,
         origin: { y: 0.8 }
       });
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleCopyFormLink = () => {
@@ -368,11 +368,10 @@ export default function CtvDashboardView({
                     setHeroKeyword(kw === heroKeyword ? '' : kw);
                     scrollToSection('section-jobs');
                   }}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
-                    heroKeyword === kw
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${heroKeyword === kw
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-700'
-                  }`}
+                    }`}
                 >
                   {kw}
                 </button>
@@ -658,11 +657,10 @@ export default function CtvDashboardView({
                     }, 50);
                   }
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                  isActive
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer border ${isActive
                     ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
-                }`}
+                  }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{sec.label}</span>
@@ -910,205 +908,204 @@ export default function CtvDashboardView({
                 </div>
               )}
 
-            {/* Filter and Search Bar for this CTV */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-sm">
+              {/* Filter and Search Bar for this CTV */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="relative flex-1 max-w-sm">
+                  <input
+                    type="text"
+                    value={myCandidateSearch}
+                    onChange={(e) => setMyCandidateSearch(e.target.value)}
+                    placeholder="Tìm ứng viên, vị trí, công ty..."
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                </div>
+
+                {/* Stage Filter Buttons */}
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  {[
+                    { id: 'all', label: `Tất cả (${myCandidates.length})` },
+                    { id: 'pass', label: 'Pass CV' },
+                    { id: 'interview', label: 'Phỏng vấn' },
+                    { id: 'onboard', label: 'Onboard 🎉' },
+                    { id: 'fail', label: 'Chưa phù hợp' }
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setMyCandidateStageFilter(tab.id)}
+                      className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${myCandidateStageFilter === tab.id
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Candidates Table / Card Grid */}
+              {filteredMyCandidates.length > 0 ? (
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                      <tr>
+                        <th className="py-3 px-4">Ứng Viên</th>
+                        <th className="py-3 px-4">Vị Trí & Doanh Nghiệp</th>
+                        <th className="py-3 px-4">Ngày Gửi</th>
+                        <th className="py-3 px-4">Trạng Thái Tuyển Dụng</th>
+                        <th className="py-3 px-4">Lịch Phỏng Vấn / Onboard</th>
+                        <th className="py-3 px-4 text-right">Chi Tiết</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                      {filteredMyCandidates.map((c) => {
+                        const cvRes = (c.cvResultRaw || '').toUpperCase();
+                        const pvRes = (c.pvResultRaw || '').toUpperCase();
+                        const isPassCv = cvRes.includes('PASS');
+                        const isOnboard = Boolean(c.onboardingDate) || pvRes.includes('ONBOARD');
+                        const isFail = cvRes.includes('FAIL') || pvRes.includes('FAIL') || cvRes.includes('LOẠI');
+
+                        return (
+                          <tr key={c.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                            <td className="py-3.5 px-4">
+                              <div className="font-bold text-slate-900 dark:text-white">{c.name}</div>
+                              {c.desiredSalary && (
+                                <div className="text-[11px] text-slate-400">Lương mong muốn: {c.desiredSalary}</div>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <div className="font-semibold text-slate-800 dark:text-slate-200">{c.position || 'N/A'}</div>
+                              <div className="text-[11px] text-slate-400">{c.company || 'Doanh nghiệp đối tác'}</div>
+                            </td>
+                            <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">
+                              {c.timestamp || 'Mới cập nhật'}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              {isOnboard ? (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-[11px]">
+                                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                  <span>Trúng tuyển (Onboard)</span>
+                                </span>
+                              ) : isFail ? (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-medium text-[11px]">
+                                  <X className="w-3 h-3 text-rose-500" />
+                                  <span>{c.cvResultRaw || 'Không phù hợp'}</span>
+                                </span>
+                              ) : isPassCv ? (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 font-bold text-[11px]">
+                                  <Check className="w-3 h-3 text-blue-600" />
+                                  <span>PASS CV (Đã duyệt)</span>
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-medium text-[11px]">
+                                  <Clock className="w-3 h-3 text-amber-600" />
+                                  <span>{c.cvResultRaw || 'Mới tiếp nhận'}</span>
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              {c.onboardingDate ? (
+                                <div className="text-emerald-600 dark:text-emerald-400 font-bold">
+                                  Onboard: {c.onboardingDate}
+                                </div>
+                              ) : c.interviewDate ? (
+                                <div className="text-blue-600 dark:text-blue-400 font-medium">
+                                  Lịch PV: {c.interviewDate} {c.interviewTime || ''}
+                                </div>
+                              ) : (
+                                <div className="text-slate-400 text-[11px]">Đang xếp lịch</div>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4 text-right">
+                              {c.cvUrl ? (
+                                <a
+                                  href={c.cvUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-semibold"
+                                  title="Xem file CV"
+                                >
+                                  <FileText className="w-3.5 h-3.5 text-blue-500" />
+                                  <span>Xem CV</span>
+                                </a>
+                              ) : (
+                                <span className="text-slate-400 text-[11px]">-</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
+                  <FileText className="w-8 h-8 text-slate-400 mx-auto" />
+                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                    Chưa tìm thấy hồ sơ ứng viên nào
+                  </h4>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                    {myCandidates.length === 0
+                      ? `Mã CTV [${activeCtvCode}] hiện chưa gửi hồ sơ nào lên hệ thống. Hãy gửi CV ứng viên đầu tiên để kích hoạt hoa hồng!`
+                      : 'Không có ứng viên nào khớp với bộ lọc tìm kiếm hiện tại.'}
+                  </p>
+                  <button
+                    onClick={() => {
+                      setSelectedJobForSubmit(null);
+                      setIsSubmitModalOpen(true);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <FileUp className="w-3.5 h-3.5" />
+                    <span>Nộp CV Ứng Viên Đầu Tiên</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Empty / Prompt State when no CTV is identified */
+            <div className="p-8 text-center bg-slate-50/80 dark:bg-slate-800/30 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-200 dark:border-blue-900/50">
+                <Users className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Tra Cứu Hồ Sơ & Hoa Hồng Theo Từng CTV
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
+                  Nhập Mã CTV của bạn (ví dụ: CTV01, CTV02...) hoặc bấm Đăng Nhập để xem toàn bộ danh sách ứng viên, lịch phỏng vấn và trạng thái hoa hồng của riêng bạn.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
                 <input
                   type="text"
-                  value={myCandidateSearch}
-                  onChange={(e) => setMyCandidateSearch(e.target.value)}
-                  placeholder="Tìm ứng viên, vị trí, công ty..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={manualLookupCode}
+                  onChange={(e) => setManualLookupCode(e.target.value.toUpperCase())}
+                  placeholder="Nhập mã CTV của bạn..."
+                  className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold font-mono uppercase focus:ring-2 focus:ring-blue-500"
                 />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
-              </div>
-
-              {/* Stage Filter Buttons */}
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                {[
-                  { id: 'all', label: `Tất cả (${myCandidates.length})` },
-                  { id: 'pass', label: 'Pass CV' },
-                  { id: 'interview', label: 'Phỏng vấn' },
-                  { id: 'onboard', label: 'Onboard 🎉' },
-                  { id: 'fail', label: 'Chưa phù hợp' }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setMyCandidateStageFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-                      myCandidateStageFilter === tab.id
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Candidates Table / Card Grid */}
-            {filteredMyCandidates.length > 0 ? (
-              <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
-                    <tr>
-                      <th className="py-3 px-4">Ứng Viên</th>
-                      <th className="py-3 px-4">Vị Trí & Doanh Nghiệp</th>
-                      <th className="py-3 px-4">Ngày Gửi</th>
-                      <th className="py-3 px-4">Trạng Thái Tuyển Dụng</th>
-                      <th className="py-3 px-4">Lịch Phỏng Vấn / Onboard</th>
-                      <th className="py-3 px-4 text-right">Chi Tiết</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                    {filteredMyCandidates.map((c) => {
-                      const cvRes = (c.cvResultRaw || '').toUpperCase();
-                      const pvRes = (c.pvResultRaw || '').toUpperCase();
-                      const isPassCv = cvRes.includes('PASS');
-                      const isOnboard = Boolean(c.onboardingDate) || pvRes.includes('ONBOARD');
-                      const isFail = cvRes.includes('FAIL') || pvRes.includes('FAIL') || cvRes.includes('LOẠI');
-
-                      return (
-                        <tr key={c.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                          <td className="py-3.5 px-4">
-                            <div className="font-bold text-slate-900 dark:text-white">{c.name}</div>
-                            {c.desiredSalary && (
-                              <div className="text-[11px] text-slate-400">Lương mong muốn: {c.desiredSalary}</div>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <div className="font-semibold text-slate-800 dark:text-slate-200">{c.position || 'N/A'}</div>
-                            <div className="text-[11px] text-slate-400">{c.company || 'Doanh nghiệp đối tác'}</div>
-                          </td>
-                          <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">
-                            {c.timestamp || 'Mới cập nhật'}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            {isOnboard ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-[11px]">
-                                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                                <span>Trúng tuyển (Onboard)</span>
-                              </span>
-                            ) : isFail ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-medium text-[11px]">
-                                <X className="w-3 h-3 text-rose-500" />
-                                <span>{c.cvResultRaw || 'Không phù hợp'}</span>
-                              </span>
-                            ) : isPassCv ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 font-bold text-[11px]">
-                                <Check className="w-3 h-3 text-blue-600" />
-                                <span>PASS CV (Đã duyệt)</span>
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-medium text-[11px]">
-                                <Clock className="w-3 h-3 text-amber-600" />
-                                <span>{c.cvResultRaw || 'Mới tiếp nhận'}</span>
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            {c.onboardingDate ? (
-                              <div className="text-emerald-600 dark:text-emerald-400 font-bold">
-                                Onboard: {c.onboardingDate}
-                              </div>
-                            ) : c.interviewDate ? (
-                              <div className="text-blue-600 dark:text-blue-400 font-medium">
-                                Lịch PV: {c.interviewDate} {c.interviewTime || ''}
-                              </div>
-                            ) : (
-                              <div className="text-slate-400 text-[11px]">Đang xếp lịch</div>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-4 text-right">
-                            {c.cvUrl ? (
-                              <a
-                                href={c.cvUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-semibold"
-                                title="Xem file CV"
-                              >
-                                <FileText className="w-3.5 h-3.5 text-blue-500" />
-                                <span>Xem CV</span>
-                              </a>
-                            ) : (
-                              <span className="text-slate-400 text-[11px]">-</span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
-                <FileText className="w-8 h-8 text-slate-400 mx-auto" />
-                <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                  Chưa tìm thấy hồ sơ ứng viên nào
-                </h4>
-                <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  {myCandidates.length === 0
-                    ? `Mã CTV [${activeCtvCode}] hiện chưa gửi hồ sơ nào lên hệ thống. Hãy gửi CV ứng viên đầu tiên để kích hoạt hoa hồng!`
-                    : 'Không có ứng viên nào khớp với bộ lọc tìm kiếm hiện tại.'}
-                </p>
                 <button
                   onClick={() => {
-                    setSelectedJobForSubmit(null);
-                    setIsSubmitModalOpen(true);
+                    if (manualLookupCode.trim()) {
+                      triggerCelebration();
+                    }
                   }}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 cursor-pointer"
                 >
-                  <FileUp className="w-3.5 h-3.5" />
-                  <span>Nộp CV Ứng Viên Đầu Tiên</span>
+                  Tra Cứu Ngay
+                </button>
+                <button
+                  onClick={onOpenCtvAuth}
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs cursor-pointer"
+                >
+                  Đăng Nhập CTV
                 </button>
               </div>
-            )}
-          </div>
-        ) : (
-          /* Empty / Prompt State when no CTV is identified */
-          <div className="p-8 text-center bg-slate-50/80 dark:bg-slate-800/30 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-200 dark:border-blue-900/50">
-              <Users className="w-6 h-6" />
             </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Tra Cứu Hồ Sơ & Hoa Hồng Theo Từng CTV
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
-                Nhập Mã CTV của bạn (ví dụ: CTV01, CTV02...) hoặc bấm Đăng Nhập để xem toàn bộ danh sách ứng viên, lịch phỏng vấn và trạng thái hoa hồng của riêng bạn.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
-              <input
-                type="text"
-                value={manualLookupCode}
-                onChange={(e) => setManualLookupCode(e.target.value.toUpperCase())}
-                placeholder="Nhập mã CTV của bạn..."
-                className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold font-mono uppercase focus:ring-2 focus:ring-blue-500"
-              />
-              <button
-                onClick={() => {
-                  if (manualLookupCode.trim()) {
-                    triggerCelebration();
-                  }
-                }}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 cursor-pointer"
-              >
-                Tra Cứu Ngay
-              </button>
-              <button
-                onClick={onOpenCtvAuth}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs cursor-pointer"
-              >
-                Đăng Nhập CTV
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
       )}
 
       {/* 🧮 BẢNG TÍNH HOA HỒNG & THƯỞNG BẬC CỘNG TÁC VIÊN */}
@@ -1248,11 +1245,10 @@ export default function CtvDashboardView({
                           {job.industry || 'Ngành nghề'}
                         </span>
                         <span
-                          className={`text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
-                            isUrgent
+                          className={`text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${isUrgent
                               ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200/60'
                               : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200/60'
-                          }`}
+                            }`}
                         >
                           {isUrgent && <Flame className="w-3 h-3 text-rose-500" />}
                           <span>{job.status || 'Đang tuyển'}</span>
@@ -1282,11 +1278,10 @@ export default function CtvDashboardView({
                           const audit = auditJobDescription(`${job.title || ''}\n${job.salary || ''}\n${job.requirements || ''}`);
                           return (
                             <div className="pt-1">
-                              <span className={`inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                                audit.isFullyCompliant
+                              <span className={`inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-bold ${audit.isFullyCompliant
                                   ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60'
                                   : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60'
-                              }`}>
+                                }`}>
                                 <Scale className="w-2.5 h-2.5" />
                                 <span>{audit.isFullyCompliant ? 'Hợp chuẩn BLLĐ' : 'Lưu ý BLLĐ'}</span>
                               </span>
@@ -1447,3 +1442,5 @@ export default function CtvDashboardView({
     </div>
   );
 }
+
+export default memo(CtvDashboardView);

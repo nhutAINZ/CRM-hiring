@@ -127,7 +127,7 @@ export default function App() {
   }, []);
 
   const [config, setConfig] = useState(getStoredConfig);
-  
+
   // Admin & Auth State
   const [isAdmin, setIsAdmin] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -220,7 +220,7 @@ export default function App() {
       const localUvs = JSON.parse(localStorage.getItem('fasthunt_local_candidates') || '[]');
       localUvs.unshift(newCandidate);
       localStorage.setItem('fasthunt_local_candidates', JSON.stringify(localUvs));
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -277,8 +277,8 @@ export default function App() {
           }
         }
         if (targetJobId) {
-          const matched = jobItems.find(j => 
-            String(j.id) === String(targetJobId) || 
+          const matched = jobItems.find(j =>
+            String(j.id) === String(targetJobId) ||
             String(j.rowIndex) === String(targetJobId) ||
             (j.title && j.title.toLowerCase().includes(targetJobId.toLowerCase()))
           );
@@ -332,7 +332,7 @@ export default function App() {
       let localCandidates = [];
       try {
         localCandidates = JSON.parse(localStorage.getItem('fasthunt_local_candidates') || '[]');
-      } catch (e) {}
+      } catch (e) { }
       setCandidates([...localCandidates, ...sheet1List]);
       setSheet2Items(sheet2List);
       setCtvItems(ctvList);
@@ -504,7 +504,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors">
-      
+
       {/* ── Left Sidebar Navigation (Desktop Sticky + Mobile Slide-Over Drawer) ── */}
       <Sidebar
         activeView={activeView}
@@ -532,7 +532,7 @@ export default function App() {
 
       {/* ── Main Layout Content Container (Zero margin on mobile, padded on desktop) ── */}
       <div className={`transition-all duration-300 min-h-screen flex flex-col ml-0 ${sidebarCollapsed ? 'md:ml-20' : 'md:ml-64'}`}>
-        
+
         {/* ── Top Red Banner Announcement ("Tuyển nhiều tiền nhiều...") ── */}
         {activeView !== 'cv-builder' && (
           <TopBanner
@@ -571,351 +571,351 @@ export default function App() {
         <main className="flex-1 p-3 sm:p-6 pb-24 md:pb-8 max-w-[1600px] w-full mx-auto space-y-4 sm:space-y-6">
           <ErrorBoundary>
 
-          
-          {/* Error Notification Banner */}
-          {errorMsg && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800/60 dark:text-rose-300 p-4 rounded-2xl text-xs flex items-center justify-between animate-slide-down shadow-xs">
-              <span>⚠️ {errorMsg}</span>
-              <button
-                onClick={handleManualRefresh}
-                className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold cursor-pointer transition-all"
-              >
-                Thử lại ngay
-              </button>
-            </div>
-          )}
 
-          {/* ── 0. Cổng Thông Tin & Dashboard Dành Cho CTV ── */}
-          {activeView === 'ctv-dashboard' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Cổng CTV Thông Minh..." />}>
-              <CtvDashboardView
-                jobItems={activeJobItems}
-                candidates={candidates}
-                ctvItems={ctvItems}
-                currentCtv={currentCtv}
-                onOpenCtvAuth={() => setIsCtvAuthOpen(true)}
-                onLogoutCtv={handleCtvLogout}
-                onSubmitCandidate={handleSubmitNewCandidate}
-                onNavigateToJobs={() => setActiveView('jobs')}
-                onNavigateToContentGen={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('content-gen');
-                }}
-                onNavigateToGroupFinder={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('group-finder');
-                }}
-                onNavigateToCvBuilder={() => setActiveView('cv-builder')}
-                onOpenJobDetail={(job) => {
-                  setSelectedJob(job);
-                  setIsJobDetailOpen(true);
-                }}
-                onOpenCandidateDetail={handleOpenDetail}
-                darkMode={darkMode}
-              />
-            </Suspense>
-          )}
-
-          {/* ── Trình Tạo CV Ứng Viên Chuyên Nghiệp (Công khai cho cả CTV & Admin) ── */}
-          {activeView === 'cv-builder' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Trình Tạo CV Ứng Viên..." />}>
-              <CvBuilderView
-                onAddCandidateToSystem={handleSubmitNewCandidate}
-                jobItems={activeJobItems}
-                currentCtv={currentCtv}
-                onNavigateToTable={() => {
-                  if (!isAdmin) {
-                    setIsAdminAuthOpen(true);
-                    return;
-                  }
-                  setActiveView('table');
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* ── Trợ Lý Gen Content Tuyển Dụng Đa Kênh ── */}
-          {activeView === 'content-gen' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Trợ Lý Sáng Tạo Content..." />}>
-              <RecruitmentContentGeneratorView
-                jobItems={jobItems}
-                selectedJobContext={selectedJobForTools}
-                onNavigateToGroupFinder={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('group-finder');
-                }}
-                onOpenSubmitCv={(job = null) => {
-                  setSubmitCvJob(job);
-                  setIsSubmitCvOpen(true);
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* ── Danh Bạ & Gợi Ý Group Tuyển Dụng ── */}
-          {activeView === 'group-finder' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Bạ Group Tuyển Dụng..." />}>
-              <RecruitmentGroupsView
-                jobItems={jobItems}
-                selectedJobContext={selectedJobForTools}
-                onNavigateToContentGen={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('content-gen');
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* ── Cố Vấn Luật Lao Động & Tuân Thủ Tuyển Dụng (VN Law Advisor) ── */}
-          {activeView === 'vn-law' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Cố Vấn Luật Lao Động & Tuân Thủ..." />}>
-              <VnLawAdvisorView
-                jobItems={jobItems}
-                onNavigateToJobs={() => setActiveView('jobs')}
-                onNavigateToContentGen={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('content-gen');
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* ── Khóa Bảo Mật Cho Các Tính Năng Quản Trị Viên (Admin Lock Guard) ── */}
-          {['table', 'dashboard', 'kanban', 'analytics', 'urgent', 'clients', 'ctv', 'zalo', 'multiagent', 'archify'].includes(activeView) && !isAdmin && (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-12 text-center max-w-xl mx-auto shadow-xl space-y-4 animate-fade-in my-8">
-              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-200 dark:border-blue-900/50">
-                <Lock className="w-8 h-8" />
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                Khu Vực Quản Trị Hệ Thống
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                Dữ liệu ứng viên, khách hàng và cấu hình CRM nội bộ được bảo mật bằng mật khẩu quản trị. Vui lòng đăng nhập để mở khóa.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {/* Error Notification Banner */}
+            {errorMsg && (
+              <div className="bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800/60 dark:text-rose-300 p-4 rounded-2xl text-xs flex items-center justify-between animate-slide-down shadow-xs">
+                <span>⚠️ {errorMsg}</span>
                 <button
-                  onClick={() => setActiveView('ctv-dashboard')}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  onClick={handleManualRefresh}
+                  className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold cursor-pointer transition-all"
                 >
-                  ← Quay Lại Cổng CTV
-                </button>
-                <button
-                  onClick={() => setIsAdminAuthOpen(true)}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Unlock className="w-4 h-4" />
-                  <span>Đăng Nhập Quản Trị</span>
+                  Thử lại ngay
                 </button>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* ── 1. Candidate Management Table View ── */}
-          {activeView === 'table' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Dữ Liệu Ứng Viên..." />}>
-              <div className="space-y-4 animate-fade-in">
-                <FilterBar
-                  filters={filters}
-                  setFilters={setFilters}
-                  ctvOptions={ctvOptions}
-                  positionOptions={positionOptions}
-                  onResetFilters={handleResetFilters}
-                  totalResults={filteredCandidates.length}
-                />
-                <CandidateTable
-                  candidates={filteredCandidates}
-                  onOpenDetail={handleOpenDetail}
-                  onOpenEmail={handleOpenEmail}
-                  sheet2ViewUrl={sheet2ViewUrl}
-                  sheet2Items={sheet2Items}
-                  jobItems={jobItems}
-                />
-              </div>
-            </Suspense>
-          )}
-
-          {/* ── 2. Bảng Tin & Link Jobs Tuyển Dụng View ── */}
-          {activeView === 'jobs' && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Sách Việc Làm..." />}>
-              <JobsView
-                jobItems={activeJobItems}
-                candidates={candidates}
-                jobSheetUrl={jobSheetUrl}
-                onNavigateToCandidateJob={(jobTitle) => {
-                  if (!isAdmin) {
-                    setIsAdminAuthOpen(true);
-                    return;
-                  }
-                  setFilters((prev) => ({ ...prev, position: jobTitle }));
-                  setActiveView('table');
-                }}
-                onOpenJobDetail={(job) => {
-                  setSelectedJob(job);
-                  setIsJobDetailOpen(true);
-                }}
-                onNavigateToContentGen={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('content-gen');
-                }}
-                onNavigateToGroupFinder={(job) => {
-                  setSelectedJobForTools(job);
-                  setActiveView('group-finder');
-                }}
-                onOpenSubmitCv={(job = null) => {
-                  setSubmitCvJob(job);
-                  setIsSubmitCvOpen(true);
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* ── 3. Executive CRM Dashboard Overview ── */}
-          {activeView === 'dashboard' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Dashboard CRM..." />}>
-              <DashboardOverview
-                candidates={candidates}
-                metrics={globalMetrics}
-                sheet2Items={sheet2Items}
-                sheet2ViewUrl={sheet2ViewUrl}
-                jobItems={jobItems}
-                onNavigateTab={(tab) => setActiveView(tab)}
-                onOpenDetail={handleOpenDetail}
-                onOpenEmail={handleOpenEmail}
-                darkMode={darkMode}
-              />
-            </Suspense>
-          )}
-
-          {/* ── 4. Kanban Pipeline View ── */}
-          {activeView === 'kanban' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Kanban Pipeline..." />}>
-              <div className="animate-fade-in space-y-4">
-                <KanbanBoard
-                  candidates={filteredCandidates}
-                  onOpenDetail={handleOpenDetail}
-                  onOpenEmail={handleOpenEmail}
-                  sheet2ViewUrl={sheet2ViewUrl}
-                />
-              </div>
-            </Suspense>
-          )}
-
-          {/* ── 5. Analytics & Deep-dive Reporting View ── */}
-          {activeView === 'analytics' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tính toán Báo Cáo Tuyển Dụng..." />}>
-              <div className="animate-fade-in space-y-6">
-                <OverviewMetrics
-                  metrics={metrics}
-                  onSelectUrgent={() => setActiveView('urgent')}
-                />
-                <AnalyticsCharts
-                  candidates={filteredCandidates}
-                  metrics={metrics}
+            {/* ── 0. Cổng Thông Tin & Dashboard Dành Cho CTV ── */}
+            {activeView === 'ctv-dashboard' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Cổng CTV Thông Minh..." />}>
+                <CtvDashboardView
+                  jobItems={activeJobItems}
+                  candidates={candidates}
+                  ctvItems={ctvItems}
+                  currentCtv={currentCtv}
+                  onOpenCtvAuth={() => setIsCtvAuthOpen(true)}
+                  onLogoutCtv={handleCtvLogout}
+                  onSubmitCandidate={handleSubmitNewCandidate}
+                  onNavigateToJobs={() => setActiveView('jobs')}
+                  onNavigateToContentGen={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('content-gen');
+                  }}
+                  onNavigateToGroupFinder={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('group-finder');
+                  }}
+                  onNavigateToCvBuilder={() => setActiveView('cv-builder')}
+                  onOpenJobDetail={(job) => {
+                    setSelectedJob(job);
+                    setIsJobDetailOpen(true);
+                  }}
+                  onOpenCandidateDetail={handleOpenDetail}
                   darkMode={darkMode}
                 />
-              </div>
-            </Suspense>
-          )}
+              </Suspense>
+            )}
 
-          {/* ── 6. Urgent Action Queue View ── */}
-          {activeView === 'urgent' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Hồ Sơ Cần Xử Lý Gấp..." />}>
-              <div className="space-y-6 animate-fade-in">
-                <UrgentAlertSection
-                  urgentCandidates={globalMetrics.urgentCandidates}
-                  onOpenEmail={handleOpenEmail}
-                  onOpenDetail={handleOpenDetail}
-                  sheet2ViewUrl={sheet2ViewUrl}
+            {/* ── Trình Tạo CV Ứng Viên Chuyên Nghiệp (Công khai cho cả CTV & Admin) ── */}
+            {activeView === 'cv-builder' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Trình Tạo CV Ứng Viên..." />}>
+                <CvBuilderView
+                  onAddCandidateToSystem={handleSubmitNewCandidate}
+                  jobItems={activeJobItems}
+                  currentCtv={currentCtv}
+                  onNavigateToTable={() => {
+                    if (!isAdmin) {
+                      setIsAdminAuthOpen(true);
+                      return;
+                    }
+                    setActiveView('table');
+                  }}
                 />
-                <CandidateTable
-                  candidates={globalMetrics.urgentCandidates}
-                  onOpenDetail={handleOpenDetail}
-                  onOpenEmail={handleOpenEmail}
-                  sheet2ViewUrl={sheet2ViewUrl}
-                  sheet2Items={sheet2Items}
+              </Suspense>
+            )}
+
+            {/* ── Trợ Lý Gen Content Tuyển Dụng Đa Kênh ── */}
+            {activeView === 'content-gen' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Trợ Lý Sáng Tạo Content..." />}>
+                <RecruitmentContentGeneratorView
                   jobItems={jobItems}
+                  selectedJobContext={selectedJobForTools}
+                  onNavigateToGroupFinder={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('group-finder');
+                  }}
+                  onOpenSubmitCv={(job = null) => {
+                    setSubmitCvJob(job);
+                    setIsSubmitCvOpen(true);
+                  }}
                 />
+              </Suspense>
+            )}
+
+            {/* ── Danh Bạ & Gợi Ý Group Tuyển Dụng ── */}
+            {activeView === 'group-finder' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Bạ Group Tuyển Dụng..." />}>
+                <RecruitmentGroupsView
+                  jobItems={jobItems}
+                  selectedJobContext={selectedJobForTools}
+                  onNavigateToContentGen={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('content-gen');
+                  }}
+                />
+              </Suspense>
+            )}
+
+            {/* ── Cố Vấn Luật Lao Động & Tuân Thủ Tuyển Dụng (VN Law Advisor) ── */}
+            {activeView === 'vn-law' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Cố Vấn Luật Lao Động & Tuân Thủ..." />}>
+                <VnLawAdvisorView
+                  jobItems={jobItems}
+                  onNavigateToJobs={() => setActiveView('jobs')}
+                  onNavigateToContentGen={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('content-gen');
+                  }}
+                />
+              </Suspense>
+            )}
+
+            {/* ── Khóa Bảo Mật Cho Các Tính Năng Quản Trị Viên (Admin Lock Guard) ── */}
+            {['table', 'dashboard', 'kanban', 'analytics', 'urgent', 'clients', 'ctv', 'zalo', 'multiagent', 'archify'].includes(activeView) && !isAdmin && (
+              <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-12 text-center max-w-xl mx-auto shadow-xl space-y-4 animate-fade-in my-8">
+                <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-200 dark:border-blue-900/50">
+                  <Lock className="w-8 h-8" />
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                  Khu Vực Quản Trị Hệ Thống
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Dữ liệu ứng viên, khách hàng và cấu hình CRM nội bộ được bảo mật bằng mật khẩu quản trị. Vui lòng đăng nhập để mở khóa.
+                </p>
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button
+                    onClick={() => setActiveView('ctv-dashboard')}
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    ← Quay Lại Cổng CTV
+                  </button>
+                  <button
+                    onClick={() => setIsAdminAuthOpen(true)}
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Unlock className="w-4 h-4" />
+                    <span>Đăng Nhập Quản Trị</span>
+                  </button>
+                </div>
               </div>
-            </Suspense>
-          )}
+            )}
 
-          {/* ── 7. Khách Hàng & Connect Jobs Portal View ── */}
-          {activeView === 'clients' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Cổng Khách Hàng..." />}>
-              <ClientsView
-                candidates={candidates}
-                sheet2Items={sheet2Items}
-                sheet2ViewUrl={sheet2ViewUrl}
-                intergreatItems={intergreatItems}
-                intergreatSheetUrl={getIntergreatSheetViewUrl(config.intergreatSheetId, config.intergreatSheetGid)}
-                onNavigateToJob={(jobTitle) => {
-                  setFilters((prev) => ({ ...prev, position: jobTitle }));
-                  setActiveView('table');
-                }}
-              />
-            </Suspense>
-          )}
+            {/* ── 1. Candidate Management Table View ── */}
+            {activeView === 'table' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Dữ Liệu Ứng Viên..." />}>
+                <div className="space-y-4 animate-fade-in">
+                  <FilterBar
+                    filters={filters}
+                    setFilters={setFilters}
+                    ctvOptions={ctvOptions}
+                    positionOptions={positionOptions}
+                    onResetFilters={handleResetFilters}
+                    totalResults={filteredCandidates.length}
+                  />
+                  <CandidateTable
+                    candidates={filteredCandidates}
+                    onOpenDetail={handleOpenDetail}
+                    onOpenEmail={handleOpenEmail}
+                    sheet2ViewUrl={sheet2ViewUrl}
+                    sheet2Items={sheet2Items}
+                    jobItems={jobItems}
+                  />
+                </div>
+              </Suspense>
+            )}
 
-          {/* ── 8. Quản Lý & Hỗ Trợ Mã CTV View ── */}
-          {activeView === 'ctv' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Sách Mã CTV..." />}>
-              <CtvManagementView
-                ctvItems={ctvItems}
-                candidates={candidates}
-                ctvSheetUrl={getCtvSheetViewUrl(config.ctvSheetId, config.ctvSheetGid)}
-                onFilterByCtv={(ctvCode) => {
-                  setFilters((prev) => ({ ...prev, ctv: ctvCode }));
-                  setActiveView('table');
-                }}
-              />
-            </Suspense>
-          )}
+            {/* ── 2. Bảng Tin & Link Jobs Tuyển Dụng View ── */}
+            {activeView === 'jobs' && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Sách Việc Làm..." />}>
+                <JobsView
+                  jobItems={activeJobItems}
+                  candidates={candidates}
+                  jobSheetUrl={jobSheetUrl}
+                  onNavigateToCandidateJob={(jobTitle) => {
+                    if (!isAdmin) {
+                      setIsAdminAuthOpen(true);
+                      return;
+                    }
+                    setFilters((prev) => ({ ...prev, position: jobTitle }));
+                    setActiveView('table');
+                  }}
+                  onOpenJobDetail={(job) => {
+                    setSelectedJob(job);
+                    setIsJobDetailOpen(true);
+                  }}
+                  onNavigateToContentGen={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('content-gen');
+                  }}
+                  onNavigateToGroupFinder={(job) => {
+                    setSelectedJobForTools(job);
+                    setActiveView('group-finder');
+                  }}
+                  onOpenSubmitCv={(job = null) => {
+                    setSubmitCvJob(job);
+                    setIsSubmitCvOpen(true);
+                  }}
+                />
+              </Suspense>
+            )}
 
-          {/* ── 9. Trợ Lý Tuyển Dụng Zalo Cá Nhân ── */}
-          {activeView === 'zalo' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang kết nối Trợ Lý Zalo..." />}>
-              <ZaloAssistantView
-                jobItems={jobItems}
-                candidates={candidates}
-                onOpenCandidateDetail={handleOpenDetail}
-                onOpenEmail={handleOpenEmail}
-                onOpenBroadcastModal={(job) => {
-                  setBroadcastJob(job || jobItems[0]);
-                  setIsBroadcastOpen(true);
-                }}
-                onOpenAnalysisModal={(analysis) => {
-                  setCvAnalysisData(analysis);
-                  setIsCvAnalysisOpen(true);
-                }}
-              />
-            </Suspense>
-          )}
+            {/* ── 3. Executive CRM Dashboard Overview ── */}
+            {activeView === 'dashboard' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Dashboard CRM..." />}>
+                <DashboardOverview
+                  candidates={candidates}
+                  metrics={globalMetrics}
+                  sheet2Items={sheet2Items}
+                  sheet2ViewUrl={sheet2ViewUrl}
+                  jobItems={jobItems}
+                  onNavigateTab={(tab) => setActiveView(tab)}
+                  onOpenDetail={handleOpenDetail}
+                  onOpenEmail={handleOpenEmail}
+                  darkMode={darkMode}
+                />
+              </Suspense>
+            )}
 
-          {/* ── 10. Multi-Agent Swarm Command Center View ── */}
-          {activeView === 'multiagent' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang khởi động Multi-Agent Swarm Hub..." />}>
-              <MultiAgentHubView
-                candidates={candidates}
-                jobItems={jobItems}
-                ctvItems={ctvItems}
-                onOpenEmail={handleOpenEmail}
-                onOpenDetail={handleOpenDetail}
-                onOpenJobDetail={handleOpenJobDetail}
-                onOpenBroadcast={(job) => {
-                  setBroadcastJob(job || jobItems[0]);
-                  setIsBroadcastOpen(true);
-                }}
-                darkMode={darkMode}
-              />
-            </Suspense>
-          )}
+            {/* ── 4. Kanban Pipeline View ── */}
+            {activeView === 'kanban' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Kanban Pipeline..." />}>
+                <div className="animate-fade-in space-y-4">
+                  <KanbanBoard
+                    candidates={filteredCandidates}
+                    onOpenDetail={handleOpenDetail}
+                    onOpenEmail={handleOpenEmail}
+                    sheet2ViewUrl={sheet2ViewUrl}
+                  />
+                </div>
+              </Suspense>
+            )}
 
-          {/* ── 11. Archify System Architecture & UML Studio ── */}
-          {activeView === 'archify' && isAdmin && (
-            <Suspense fallback={<ViewLoadingFallback title="Đang nạp Bản Vẽ Kiến Trúc UML Archify..." />}>
-              <ArchifyView onExportMarkdown={handleDownloadArchitectureMarkdown} />
-            </Suspense>
-          )}
+            {/* ── 5. Analytics & Deep-dive Reporting View ── */}
+            {activeView === 'analytics' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tính toán Báo Cáo Tuyển Dụng..." />}>
+                <div className="animate-fade-in space-y-6">
+                  <OverviewMetrics
+                    metrics={metrics}
+                    onSelectUrgent={() => setActiveView('urgent')}
+                  />
+                  <AnalyticsCharts
+                    candidates={filteredCandidates}
+                    metrics={metrics}
+                    darkMode={darkMode}
+                  />
+                </div>
+              </Suspense>
+            )}
+
+            {/* ── 6. Urgent Action Queue View ── */}
+            {activeView === 'urgent' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Hồ Sơ Cần Xử Lý Gấp..." />}>
+                <div className="space-y-6 animate-fade-in">
+                  <UrgentAlertSection
+                    urgentCandidates={globalMetrics.urgentCandidates}
+                    onOpenEmail={handleOpenEmail}
+                    onOpenDetail={handleOpenDetail}
+                    sheet2ViewUrl={sheet2ViewUrl}
+                  />
+                  <CandidateTable
+                    candidates={globalMetrics.urgentCandidates}
+                    onOpenDetail={handleOpenDetail}
+                    onOpenEmail={handleOpenEmail}
+                    sheet2ViewUrl={sheet2ViewUrl}
+                    sheet2Items={sheet2Items}
+                    jobItems={jobItems}
+                  />
+                </div>
+              </Suspense>
+            )}
+
+            {/* ── 7. Khách Hàng & Connect Jobs Portal View ── */}
+            {activeView === 'clients' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Cổng Khách Hàng..." />}>
+                <ClientsView
+                  candidates={candidates}
+                  sheet2Items={sheet2Items}
+                  sheet2ViewUrl={sheet2ViewUrl}
+                  intergreatItems={intergreatItems}
+                  intergreatSheetUrl={getIntergreatSheetViewUrl(config.intergreatSheetId, config.intergreatSheetGid)}
+                  onNavigateToJob={(jobTitle) => {
+                    setFilters((prev) => ({ ...prev, position: jobTitle }));
+                    setActiveView('table');
+                  }}
+                />
+              </Suspense>
+            )}
+
+            {/* ── 8. Quản Lý & Hỗ Trợ Mã CTV View ── */}
+            {activeView === 'ctv' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang tải Danh Sách Mã CTV..." />}>
+                <CtvManagementView
+                  ctvItems={ctvItems}
+                  candidates={candidates}
+                  ctvSheetUrl={getCtvSheetViewUrl(config.ctvSheetId, config.ctvSheetGid)}
+                  onFilterByCtv={(ctvCode) => {
+                    setFilters((prev) => ({ ...prev, ctv: ctvCode }));
+                    setActiveView('table');
+                  }}
+                />
+              </Suspense>
+            )}
+
+            {/* ── 9. Trợ Lý Tuyển Dụng Zalo Cá Nhân ── */}
+            {activeView === 'zalo' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang kết nối Trợ Lý Zalo..." />}>
+                <ZaloAssistantView
+                  jobItems={jobItems}
+                  candidates={candidates}
+                  onOpenCandidateDetail={handleOpenDetail}
+                  onOpenEmail={handleOpenEmail}
+                  onOpenBroadcastModal={(job) => {
+                    setBroadcastJob(job || jobItems[0]);
+                    setIsBroadcastOpen(true);
+                  }}
+                  onOpenAnalysisModal={(analysis) => {
+                    setCvAnalysisData(analysis);
+                    setIsCvAnalysisOpen(true);
+                  }}
+                />
+              </Suspense>
+            )}
+
+            {/* ── 10. Multi-Agent Swarm Command Center View ── */}
+            {activeView === 'multiagent' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang khởi động Multi-Agent Swarm Hub..." />}>
+                <MultiAgentHubView
+                  candidates={candidates}
+                  jobItems={jobItems}
+                  ctvItems={ctvItems}
+                  onOpenEmail={handleOpenEmail}
+                  onOpenDetail={handleOpenDetail}
+                  onOpenJobDetail={handleOpenJobDetail}
+                  onOpenBroadcast={(job) => {
+                    setBroadcastJob(job || jobItems[0]);
+                    setIsBroadcastOpen(true);
+                  }}
+                  darkMode={darkMode}
+                />
+              </Suspense>
+            )}
+
+            {/* ── 11. Archify System Architecture & UML Studio ── */}
+            {activeView === 'archify' && isAdmin && (
+              <Suspense fallback={<ViewLoadingFallback title="Đang nạp Bản Vẽ Kiến Trúc UML Archify..." />}>
+                <ArchifyView onExportMarkdown={handleDownloadArchitectureMarkdown} />
+              </Suspense>
+            )}
           </ErrorBoundary>
         </main>
       </div>

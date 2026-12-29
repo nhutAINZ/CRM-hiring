@@ -20,11 +20,11 @@ function TopBanner({ collapsed, setCollapsed, onOpenRewards, onOpenMobileMenu })
   };
 
   return (
-    <div className="no-print bg-gradient-to-r from-blue-700 via-blue-600 to-blue-800 dark:bg-slate-900 border-b border-blue-800 dark:border-slate-800 text-white dark:text-slate-200 shadow-2xs flex items-center justify-between px-2.5 sm:px-4 py-1.5 text-xs font-medium transition-all relative overflow-hidden">
+    <div className="no-print bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 dark:bg-slate-900 border-b border-emerald-800/40 dark:border-slate-800 text-white dark:text-slate-200 shadow-2xs flex items-center justify-between px-2.5 sm:px-4 py-1.5 text-xs font-medium transition-all relative overflow-hidden">
       {/* Left: Desktop Sidebar Toggle */}
       <button
         onClick={handleToggle}
-        className="hidden md:flex p-1 rounded-lg hover:bg-white/10 dark:hover:bg-slate-800 text-blue-100 hover:text-white dark:text-slate-400 dark:hover:text-white cursor-pointer transition-colors items-center justify-center min-h-[32px] min-w-[32px]"
+        className="hidden md:flex p-1 rounded-lg hover:bg-white/10 dark:hover:bg-slate-800 text-emerald-100 hover:text-white dark:text-slate-400 dark:hover:text-white cursor-pointer transition-colors items-center justify-center min-h-[32px] min-w-[32px]"
         title="Menu điều hướng"
       >
         <Menu className="w-4 h-4" />

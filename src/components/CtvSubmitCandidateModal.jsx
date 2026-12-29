@@ -37,8 +37,8 @@ export default function CtvSubmitCandidateModal({
   jobItems = [],
   initialJob = null,
   currentCtv = null,
-  onSubmitCandidate = () => {},
-  onOpenCtvAuth = () => {}
+  onSubmitCandidate = () => { },
+  onOpenCtvAuth = () => { }
 }) {
   const activeJobs = useMemo(() => filterActiveJobs(jobItems), [jobItems]);
   const [selectedJobId, setSelectedJobId] = useState('');
@@ -189,7 +189,7 @@ export default function CtvSubmitCandidateModal({
         spread: 80,
         origin: { y: 0.6 }
       });
-    } catch (err) {}
+    } catch (err) { }
 
     setTimeout(() => {
       onSubmitCandidate(newCandidate);
@@ -323,364 +323,361 @@ export default function CtvSubmitCandidateModal({
             </div>
           </div>
         ) : (
-        /* Form Body */
-        <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
-          {/* CTV Code (if not logged in) */}
-          {!currentCtv && (
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Mã CTV Nhận Hoa Hồng <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={ctvCodeInput}
-                onChange={(e) => setCtvCodeInput(e.target.value.toUpperCase())}
-                placeholder="Ví dụ: CTV01, CTV_HN02, THAO_HR..."
-                required
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold font-mono uppercase focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          )}
-
-          {/* Job Selection */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Vị Trí Công Việc Tuyển Dụng <span className="text-rose-500">*</span>
-            </label>
-            <div className="relative">
-              <select
-                value={selectedJobId}
-                onChange={(e) => setSelectedJobId(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500"
-              >
-                {activeJobs.map((j) => (
-                  <option key={j.id} value={j.id}>
-                    {j.title} • {j.company || 'Doanh nghiệp'} ({j.salary || 'Lương thỏa thuận'} | Thưởng: {j.bonus || '30%'})
-                  </option>
-                ))}
-                <option value={CUSTOM_JOB_OPTION_VALUE}>
-                  ✨ Khác (Tự nhập vị trí &amp; doanh nghiệp khác)
-                </option>
-              </select>
-              <Briefcase className="w-4 h-4 text-blue-600 absolute left-3 top-3 pointer-events-none" />
-            </div>
-
-            {isCustomJob ? (
-              <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 grid grid-cols-1 sm:grid-cols-2 gap-2.5 animate-fade-in">
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Tên Vị Trí Khác <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={customJobTitle}
-                      onChange={(e) => setCustomJobTitle(e.target.value)}
-                      placeholder="VD: Kế toán tổng hợp, Nhân viên Sale..."
-                      required
-                      className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-                    />
-                    <Briefcase className="w-3.5 h-3.5 text-amber-600 absolute left-2.5 top-2.5" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Tên Doanh Nghiệp / Khách Hàng
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={customCompany}
-                      onChange={(e) => setCustomCompany(e.target.value)}
-                      placeholder="VD: Công ty ABC (nếu có)"
-                      className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-                    />
-                    <Building className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-                  </div>
-                </div>
-              </div>
-            ) : (
-              selectedJob && (
-                <div className="mt-2 p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 flex items-center justify-between text-xs">
-                  <div>
-                    <span className="text-slate-500 dark:text-slate-400">Doanh nghiệp: </span>
-                    <strong className="text-slate-800 dark:text-slate-200">{selectedJob.company}</strong>
-                    <span className="mx-2 text-slate-300">•</span>
-                    <span className="text-slate-500 dark:text-slate-400">Lương: </span>
-                    <strong className="text-slate-800 dark:text-slate-200">{selectedJob.salary || 'Thỏa thuận'}</strong>
-                  </div>
-                  <div className="text-emerald-700 dark:text-emerald-400 font-extrabold">
-                    Hoa hồng: {selectedJob.bonus || 'Tới 30%'}
-                  </div>
-                </div>
-              )
-            )}
-          </div>
-
-          {/* Candidate Info Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Họ và Tên Ứng Viên <span className="text-rose-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  value={candidateName}
-                  onChange={(e) => setCandidateName(e.target.value)}
-                  placeholder="Ví dụ: Trần Văn Nam"
-                  required
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-                />
-                <User className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Số Điện Thoại Ứng Viên <span className="text-rose-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="09xx xxx xxx"
-                  required
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-                />
-                <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Email Ứng Viên
-              </label>
-              <div className="relative">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ungvien@gmail.com"
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-                />
-                <Mail className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Mức Lương Mong Muốn
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  value={desiredSalary}
-                  onChange={(e) => setDesiredSalary(e.target.value)}
-                  placeholder="Ví dụ: 15 - 20 triệu"
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium"
-                />
-                <DollarSign className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Thời Gian Nhận Việc
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
-                  placeholder="Ví dụ: Sẵn sàng ngay"
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium"
-                />
-                <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
-              </div>
-            </div>
-          </div>
-
-          {/* CV Attachment: File Upload OR Drive/Web Link */}
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                Hồ Sơ CV Ứng Viên (Gửi Tệp Hoặc Link Drive) <span className="text-rose-500">*</span>
-              </label>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
-                <button
-                  type="button"
-                  onClick={() => setCvMode('file')}
-                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                    cvMode === 'file'
-                      ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-2xs'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                  }`}
-                >
-                  <Upload className="w-3 h-3" />
-                  <span>Gửi Tệp CV</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCvMode('link')}
-                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                    cvMode === 'link'
-                      ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-2xs'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                  }`}
-                >
-                  <Link2 className="w-3 h-3" />
-                  <span>Dán Link Drive</span>
-                </button>
-              </div>
-            </div>
-
-            {cvMode === 'file' && (
-              <div className="space-y-2">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) handleFileSelect(f);
-                  }}
-                  className="hidden"
-                />
-
-                {!cvFile ? (
-                  <div
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setIsDraggingFile(true);
-                    }}
-                    onDragLeave={() => setIsDraggingFile(false)}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      setIsDraggingFile(false);
-                      const dropped = e.dataTransfer.files?.[0];
-                      if (dropped) handleFileSelect(dropped);
-                    }}
-                    onClick={() => fileInputRef.current?.click()}
-                    className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all ${
-                      isDraggingFile
-                        ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/40'
-                        : 'border-slate-300 dark:border-slate-700 hover:border-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'
-                    }`}
-                  >
-                    <div className="w-10 h-10 mx-auto rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2">
-                      <FileUp className="w-5 h-5" />
-                    </div>
-                    <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                      Kéo thả tệp CV vào đây hoặc <span className="text-blue-600 dark:text-blue-400 underline">chọn từ máy</span>
-                    </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      Hỗ trợ PDF, DOC, DOCX, PNG, JPG (tối đa 5MB)
-                    </p>
-                  </div>
-                ) : (
-                  <div className="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-                        <FileText className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{cvFile.name}</p>
-                        <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
-                          {formatFileSize(cvFile.size)} • Đã đính kèm sẵn sàng gửi
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCvFile(null);
-                        if (fileInputRef.current) fileInputRef.current.value = '';
-                      }}
-                      className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
-                      title="Xóa tệp đã chọn"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-[11px]">
-                  <span className="text-slate-600 dark:text-slate-300">
-                    📁 Cần đẩy file trực tiếp lên Drive lưu trữ của hệ thống?
-                  </span>
-                  <a
-                    href={driveUploadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    <FolderUp className="w-3.5 h-3.5" />
-                    <span>Gửi vào Google Drive ngay</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-            )}
-
-            {cvMode === 'link' && (
+          /* Form Body */
+          <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
+            {/* CTV Code (if not logged in) */}
+            {!currentCtv && (
               <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Mã CTV Nhận Hoa Hồng <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={ctvCodeInput}
+                  onChange={(e) => setCtvCodeInput(e.target.value.toUpperCase())}
+                  placeholder="Ví dụ: CTV01, CTV_HN02, THAO_HR..."
+                  required
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold font-mono uppercase focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            )}
+
+            {/* Job Selection */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Vị Trí Công Việc Tuyển Dụng <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative">
+                <select
+                  value={selectedJobId}
+                  onChange={(e) => setSelectedJobId(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500"
+                >
+                  {activeJobs.map((j) => (
+                    <option key={j.id} value={j.id}>
+                      {j.title} • {j.company || 'Doanh nghiệp'} ({j.salary || 'Lương thỏa thuận'} | Thưởng: {j.bonus || '30%'})
+                    </option>
+                  ))}
+                  <option value={CUSTOM_JOB_OPTION_VALUE}>
+                    ✨ Khác (Tự nhập vị trí &amp; doanh nghiệp khác)
+                  </option>
+                </select>
+                <Briefcase className="w-4 h-4 text-blue-600 absolute left-3 top-3 pointer-events-none" />
+              </div>
+
+              {isCustomJob ? (
+                <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 grid grid-cols-1 sm:grid-cols-2 gap-2.5 animate-fade-in">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Tên Vị Trí Khác <span className="text-rose-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={customJobTitle}
+                        onChange={(e) => setCustomJobTitle(e.target.value)}
+                        placeholder="VD: Kế toán tổng hợp, Nhân viên Sale..."
+                        required
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+                      />
+                      <Briefcase className="w-3.5 h-3.5 text-amber-600 absolute left-2.5 top-2.5" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Tên Doanh Nghiệp / Khách Hàng
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={customCompany}
+                        onChange={(e) => setCustomCompany(e.target.value)}
+                        placeholder="VD: Công ty ABC (nếu có)"
+                        className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+                      />
+                      <Building className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                selectedJob && (
+                  <div className="mt-2 p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 flex items-center justify-between text-xs">
+                    <div>
+                      <span className="text-slate-500 dark:text-slate-400">Doanh nghiệp: </span>
+                      <strong className="text-slate-800 dark:text-slate-200">{selectedJob.company}</strong>
+                      <span className="mx-2 text-slate-300">•</span>
+                      <span className="text-slate-500 dark:text-slate-400">Lương: </span>
+                      <strong className="text-slate-800 dark:text-slate-200">{selectedJob.salary || 'Thỏa thuận'}</strong>
+                    </div>
+                    <div className="text-emerald-700 dark:text-emerald-400 font-extrabold">
+                      Hoa hồng: {selectedJob.bonus || 'Tới 30%'}
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+
+            {/* Candidate Info Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Họ và Tên Ứng Viên <span className="text-rose-500">*</span>
+                </label>
                 <div className="relative">
                   <input
                     type="text"
-                    value={cvUrl}
-                    onChange={(e) => setCvUrl(e.target.value)}
-                    placeholder="https://drive.google.com/file/d/... hoặc link xem CV"
+                    value={candidateName}
+                    onChange={(e) => setCandidateName(e.target.value)}
+                    placeholder="Ví dụ: Trần Văn Nam"
+                    required
                     className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
                   />
-                  <Link2 className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                  <User className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                  🔒 Hãy đảm bảo link Drive được mở quyền xem (Anyone with the link can view).
-                </p>
               </div>
-            )}
-          </div>
 
-          {/* Notes & Pre-screening */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Đánh Giá Sơ Bộ / Ghi Chú Của CTV Về Ứng Viên
-            </label>
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Điểm mạnh, số năm kinh nghiệm, kỹ năng nổi bật hoặc lý do giới thiệu ứng viên..."
-              rows={2}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Số Điện Thoại Ứng Viên <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="09xx xxx xxx"
+                    required
+                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+                  />
+                  <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                </div>
+              </div>
+            </div>
 
-          {/* Action Buttons */}
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <a
-              href={CTV_SUBMIT_CV_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <span>Mở Google Form gốc</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Email Ứng Viên
+                </label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ungvien@gmail.com"
+                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+                  />
+                  <Mail className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                </div>
+              </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-extrabold text-xs shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>{isSubmitting ? 'Đang Gửi Hồ Sơ...' : 'Gửi Hồ Sơ Ứng Viên Về CRM'}</span>
-            </button>
-          </div>
-        </form>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Mức Lương Mong Muốn
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={desiredSalary}
+                    onChange={(e) => setDesiredSalary(e.target.value)}
+                    placeholder="Ví dụ: 15 - 20 triệu"
+                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium"
+                  />
+                  <DollarSign className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Thời Gian Nhận Việc
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
+                    placeholder="Ví dụ: Sẵn sàng ngay"
+                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium"
+                  />
+                  <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                </div>
+              </div>
+            </div>
+
+            {/* CV Attachment: File Upload OR Drive/Web Link */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Hồ Sơ CV Ứng Viên (Gửi Tệp Hoặc Link Drive) <span className="text-rose-500">*</span>
+                </label>
+                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setCvMode('file')}
+                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${cvMode === 'file'
+                        ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-2xs'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                      }`}
+                  >
+                    <Upload className="w-3 h-3" />
+                    <span>Gửi Tệp CV</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCvMode('link')}
+                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${cvMode === 'link'
+                        ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-2xs'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                      }`}
+                  >
+                    <Link2 className="w-3 h-3" />
+                    <span>Dán Link Drive</span>
+                  </button>
+                </div>
+              </div>
+
+              {cvMode === 'file' && (
+                <div className="space-y-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleFileSelect(f);
+                    }}
+                    className="hidden"
+                  />
+
+                  {!cvFile ? (
+                    <div
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDraggingFile(true);
+                      }}
+                      onDragLeave={() => setIsDraggingFile(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setIsDraggingFile(false);
+                        const dropped = e.dataTransfer.files?.[0];
+                        if (dropped) handleFileSelect(dropped);
+                      }}
+                      onClick={() => fileInputRef.current?.click()}
+                      className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all ${isDraggingFile
+                          ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/40'
+                          : 'border-slate-300 dark:border-slate-700 hover:border-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                        }`}
+                    >
+                      <div className="w-10 h-10 mx-auto rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2">
+                        <FileUp className="w-5 h-5" />
+                      </div>
+                      <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                        Kéo thả tệp CV vào đây hoặc <span className="text-blue-600 dark:text-blue-400 underline">chọn từ máy</span>
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        Hỗ trợ PDF, DOC, DOCX, PNG, JPG (tối đa 5MB)
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                          <FileText className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{cvFile.name}</p>
+                          <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                            {formatFileSize(cvFile.size)} • Đã đính kèm sẵn sàng gửi
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCvFile(null);
+                          if (fileInputRef.current) fileInputRef.current.value = '';
+                        }}
+                        className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
+                        title="Xóa tệp đã chọn"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-[11px]">
+                    <span className="text-slate-600 dark:text-slate-300">
+                      📁 Cần đẩy file trực tiếp lên Drive lưu trữ của hệ thống?
+                    </span>
+                    <a
+                      href={driveUploadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    >
+                      <FolderUp className="w-3.5 h-3.5" />
+                      <span>Gửi vào Google Drive ngay</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {cvMode === 'link' && (
+                <div>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={cvUrl}
+                      onChange={(e) => setCvUrl(e.target.value)}
+                      placeholder="https://drive.google.com/file/d/... hoặc link xem CV"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+                    />
+                    <Link2 className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    🔒 Hãy đảm bảo link Drive được mở quyền xem (Anyone with the link can view).
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Notes & Pre-screening */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Đánh Giá Sơ Bộ / Ghi Chú Của CTV Về Ứng Viên
+              </label>
+              <textarea
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Điểm mạnh, số năm kinh nghiệm, kỹ năng nổi bật hoặc lý do giới thiệu ứng viên..."
+                rows={2}
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <a
+                href={CTV_SUBMIT_CV_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>Mở Google Form gốc</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-extrabold text-xs shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                <Sparkles className="w-4 h-4 text-amber-300" />
+                <span>{isSubmitting ? 'Đang Gửi Hồ Sơ...' : 'Gửi Hồ Sơ Ứng Viên Về CRM'}</span>
+              </button>
+            </div>
+          </form>
         )}
 
         {/* Footer */}
