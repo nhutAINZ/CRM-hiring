@@ -246,14 +246,14 @@ Bạn có thể chọn các thao tác nhanh bên dưới để xem báo cáo ho�
 
   return (
     <>
-      {/* ── 1. Floating Action Button ── */}
+      {/* ── 1. Floating Action Button (Desktop only; mobile uses MobileFAB/Taskbar so it never overlaps) ── */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-18 md:bottom-5 right-4 sm:right-5 z-40 px-3.5 sm:px-4 py-2 sm:py-2.5 bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 font-bold text-xs sm:text-sm cursor-pointer border border-slate-700 dark:border-blue-500 group"
+        className="hidden md:flex fixed bottom-5 right-5 z-40 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 items-center gap-2 font-bold text-xs cursor-pointer border border-blue-500 group"
         title="Trợ lý điều hành & cố vấn CRM"
       >
-        <Bot className="w-4 h-4 text-blue-400 dark:text-white" />
-        <span>Trợ Lý Điều Hành</span>
+        <Bot className="w-4 h-4 text-white" />
+        <span>Trợ Lý</span>
       </button>
 
       {/* ── 2. AI Chatbot Drawer Modal ── */}

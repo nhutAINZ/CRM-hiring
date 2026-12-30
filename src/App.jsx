@@ -611,6 +611,9 @@ export default function App() {
                     setIsJobDetailOpen(true);
                   }}
                   onOpenCandidateDetail={handleOpenDetail}
+                  isLoading={isRefreshing && jobItems.length === 0}
+                  errorMsg={errorMsg}
+                  onRetry={handleManualRefresh}
                   darkMode={darkMode}
                 />
               </Suspense>
@@ -961,6 +964,10 @@ export default function App() {
             currentCtv={currentCtv}
             onSubmitCandidate={handleSubmitNewCandidate}
             onOpenCtvAuth={() => setIsCtvAuthOpen(true)}
+            onNavigateToCvBuilder={() => {
+              setIsSubmitCvOpen(false);
+              setActiveView('cv-builder');
+            }}
           />
         )}
 

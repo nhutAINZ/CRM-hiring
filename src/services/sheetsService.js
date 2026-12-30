@@ -411,6 +411,7 @@ export const fetchJobSheetData = async (
               const industry = extractField(row, ['loại ngành', 'ngành nghề', 'category', 'industry', 'lĩnh vực']);
               const status = extractField(row, ['trạng thái', 'tình trạng', 'status']);
               const datePosted = extractField(row, ['ngày đăng', 'date posted', 'ngày']);
+              const deadline = extractField(row, ['hạn nộp', 'hạn ứng tuyển', 'deadline', 'ngày hết hạn', 'hạn']);
               const company = extractField(row, ['công ty', 'doanh nghiệp', 'khách hàng', 'đối tác', 'company', 'client']);
               const salary = extractField(row, ['mức lương tham khảo', 'mức lương', 'thu nhập', 'lương', 'salary', 'income']);
               const headcount = extractField(row, ['số lượng tuyển', 'số lượng', 'headcount', 'chỉ tiêu']);
@@ -430,6 +431,7 @@ export const fetchJobSheetData = async (
                 industry: industry || 'Khác',
                 status: status || 'Đang tuyển',
                 datePosted: datePosted || '',
+                deadline: deadline || '',
                 company: company || 'Doanh nghiệp đối tác',
                 salary: salary || 'Thỏa thuận',
                 headcount: headcount || '1',

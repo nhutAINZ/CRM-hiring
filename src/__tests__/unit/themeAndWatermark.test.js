@@ -35,11 +35,11 @@ describe('Unit Tests: Frontend Design, Royal Blue Theme, Dark Mode & Watermark S
     assert.ok(cssContent.includes('display: none !important'), 'index.css must use display none important');
   });
 
-  it('should verify DTCG tokens are harmonized to calm low-glare Slate & Muted Indigo', () => {
+  it('should verify DTCG tokens use clean Enterprise Blue primary brand color', () => {
     const cssContent = fs.readFileSync(cssPath, 'utf-8');
     
-    assert.ok(cssContent.includes('--color-brand-primary:    #4f46e5'), 'Primary brand token must be muted Indigo #4f46e5');
-    assert.ok(cssContent.includes('--color-brand-secondary:  #4338ca'), 'Secondary brand token must be #4338ca');
+    assert.ok(cssContent.includes('--color-brand-primary:    #2563eb'), 'Primary brand token must be Blue #2563eb');
+    assert.ok(cssContent.includes('--color-brand-secondary:  #1d4ed8'), 'Secondary brand token must be #1d4ed8');
     assert.ok(cssContent.includes('--font-sans: \'Be Vietnam Pro\''), 'Typography must prioritize Be Vietnam Pro');
     assert.ok(cssContent.includes('--color-surface-base:      #090d16'), 'Dark mode base surface must be deep navy #090d16');
   });
@@ -54,22 +54,22 @@ describe('Unit Tests: Frontend Design, Royal Blue Theme, Dark Mode & Watermark S
     assert.ok(appContent.includes('darkMode={darkMode}'), 'App.jsx must pass darkMode to subcomponents');
   });
 
-  it('should verify Header.jsx and Sidebar.jsx both provide Dark Mode toggles', () => {
+  it('should verify Header is streamlined without duplicate tab bar and Sidebar has single Dark Mode toggle', () => {
     const headerContent = fs.readFileSync(headerPath, 'utf-8');
     const sidebarContent = fs.readFileSync(sidebarPath, 'utf-8');
     
-    assert.ok(headerContent.includes('setDarkMode(!darkMode)'), 'Header must toggle dark mode');
-    assert.ok(headerContent.includes('Giao diện Sáng'), 'Header must show mode label/title');
+    assert.ok(!headerContent.includes('currentNavTabs'), 'Header must not render duplicate horizontal tab bar');
+    assert.ok(!headerContent.includes('setDarkMode(!darkMode)'), 'Dark mode toggle must exist in 1 place only (Sidebar)');
     assert.ok(sidebarContent.includes('setDarkMode(!darkMode)'), 'Sidebar must toggle dark mode');
-    assert.ok(sidebarContent.includes('Giao diện Tối'), 'Sidebar must show mode label/title');
+    assert.ok(sidebarContent.includes('Giao diện Tối'), 'Sidebar must show clear mode label');
   });
 
-  it('should verify CtvDashboardView has calm low-glare Job Board hero banner and tracking section', () => {
+  it('should verify CtvDashboardView has compact hero, urgent jobs, and 5-stage my-candidates pipeline', () => {
     const ctvContent = fs.readFileSync(ctvDashboardPath, 'utf-8');
     
-    assert.ok(ctvContent.includes('CALM EXECUTIVE JOB BOARD HERO'), 'Hero banner must use calm low-glare surface');
-    assert.ok(ctvContent.includes('Tìm Việc Ngay'), 'Hero search bar CTA must be present');
-    assert.ok(ctvContent.includes('Gửi Tệp / Link CV Ngay'), 'Floating Upload CV card must be present');
-    assert.ok(ctvContent.includes('Hồ Sơ Ứng Viên & Tiến Độ Hoa Hồng Của Tôi'), 'Candidate tracker title must be present');
+    assert.ok(ctvContent.includes('Giới thiệu ứng viên, nhận hoa hồng'), 'Compact hero title must match');
+    assert.ok(ctvContent.includes('Việc làm cần gấp'), 'Urgent jobs section must be present');
+    assert.ok(ctvContent.includes('Hồ sơ của tôi'), 'My candidates section must be present');
+    assert.ok(ctvContent.includes('Đã gửi') && ctvContent.includes('Sàng lọc') && ctvContent.includes('Đi làm'), '5-stage pipeline must be present');
   });
 });

@@ -77,11 +77,11 @@ html, body {
     --color-text-tertiary:  #6b7280;
     --color-text-inverse:   #ffffff;
 
-    /* ── Semantic: Brand Tokens (Calm Slate & Muted Indigo) ── */
-    --color-brand-primary:    #4f46e5;
-    --color-brand-secondary:  #4338ca;
-    --color-brand-accent:     #6366f1;
-    --color-brand-gradient:   linear-gradient(135deg, #334155, #475569);
+    /* ── Semantic: Brand Tokens (Clean Enterprise Blue) ── */
+    --color-brand-primary:    #2563eb;
+    --color-brand-secondary:  #1d4ed8;
+    --color-brand-accent:     #3b82f6;
+    --color-brand-gradient:   linear-gradient(135deg, #2563eb, #1d4ed8);
 
     /* ── Semantic: State Tokens ── */
     --color-success:  #10b981;

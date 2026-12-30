@@ -38,7 +38,8 @@ export default function CtvSubmitCandidateModal({
   initialJob = null,
   currentCtv = null,
   onSubmitCandidate = () => { },
-  onOpenCtvAuth = () => { }
+  onOpenCtvAuth = () => { },
+  onNavigateToCvBuilder = null
 }) {
   const activeJobs = useMemo(() => filterActiveJobs(jobItems), [jobItems]);
   const [selectedJobId, setSelectedJobId] = useState('');
@@ -245,12 +246,28 @@ export default function CtvSubmitCandidateModal({
             <button
               type="button"
               onClick={onOpenCtvAuth}
-              className="text-blue-600 dark:text-blue-400 hover:underline font-bold text-xs"
+              className="text-blue-600 dark:text-blue-400 hover:underline font-bold text-xs cursor-pointer"
             >
               Đăng nhập CTV ngay →
             </button>
           )}
         </div>
+
+        {/* Step 1: Choose Submission Method */}
+        {!submittedCandidate && onNavigateToCvBuilder && (
+          <div className="px-5 pt-3 flex items-center gap-2 text-xs">
+            <span className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">
+              1. Nộp tệp / Link CV có sẵn
+            </span>
+            <button
+              type="button"
+              onClick={onNavigateToCvBuilder}
+              className="px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 font-semibold cursor-pointer transition-colors"
+            >
+              2. Tạo CV mới bằng Studio →
+            </button>
+          </div>
+        )}
 
         {/* Error message */}
         {errorMsg && !submittedCandidate && (

@@ -221,17 +221,17 @@ function Sidebar({
               onClick={() => handleNavClick('cv-builder')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'cv-builder'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/50 shadow-2xs font-bold'
+                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/50 shadow-2xs font-bold'
                   : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                 {(!collapsed || mobileOpen) && <span>Tạo CV Ứng Viên</span>}
               </div>
               {(!collapsed || mobileOpen) && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-emerald-500 text-white">
-                  MỚI
+                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-blue-600 text-white">
+                  Mới
                 </span>
               )}
             </button>
@@ -281,12 +281,12 @@ function Sidebar({
               onClick={() => handleNavClick('group-finder')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'group-finder'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/50 shadow-2xs font-bold'
+                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/50 shadow-2xs font-bold'
                   : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <Share2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                 {(!collapsed || mobileOpen) && <span>Tìm Group Đăng Tin</span>}
               </div>
             </button>
@@ -296,38 +296,15 @@ function Sidebar({
               onClick={() => handleNavClick('vn-law')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'vn-law'
-                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/50 shadow-2xs font-bold'
+                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/50 shadow-2xs font-bold'
                   : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <Scale className="w-4 h-4 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
+                <Scale className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                 {(!collapsed || mobileOpen) && <span>Cố Vấn Luật Lao Động</span>}
               </div>
-              {(!collapsed || mobileOpen) && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50">
-                  BLLĐ
-                </span>
-              )}
             </button>
-
-            {/* Gửi CV Ứng Viên Về Doanh Nghiệp Form */}
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSesf4DX0FgtE46bcWjgxjwGu7bOSFSu76pLCXG5zFMbxY2Bvw/viewform"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/60 mt-1"
-            >
-              <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
-                {(!collapsed || mobileOpen) && <span className="font-bold">Gửi CV Doanh Nghiệp</span>}
-              </div>
-              {(!collapsed || mobileOpen) && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-emerald-500 text-white">
-                  Form
-                </span>
-              )}
-            </a>
           </div>
 
           {/* ===================== ADMIN SECTION (ONLY WHEN LOGGED IN AS ADMIN) ===================== */}
@@ -508,6 +485,21 @@ function Sidebar({
                 )}
               </button>
 
+              {/* Báo Cáo & Phân Tích (Chuyển từ Tab ngang vào Sidebar) */}
+              <button
+                onClick={() => handleNavClick('analytics')}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
+                  activeView === 'analytics'
+                    ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/50 font-bold'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <BarChart3 className="w-4 h-4 flex-shrink-0" />
+                  {(!collapsed || mobileOpen) && <span>Báo Cáo &amp; Phân Tích</span>}
+                </div>
+              </button>
+
               {/* Archify UML */}
               <button
                 onClick={() => handleNavClick('archify')}
@@ -523,40 +515,16 @@ function Sidebar({
                 </div>
               </button>
             </div>
-          ) : (
-            /* ===================== NOT LOGGED IN CALLOUT ===================== */
-            (!collapsed || mobileOpen) && (
-              <div className="mt-4 p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50/70 dark:from-slate-800/60 dark:to-slate-900 border border-blue-200/60 dark:border-slate-800 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
-                  <Lock className="w-4 h-4 text-blue-600" />
-                  <span>Khu Vực Quản Trị Viên</span>
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Đăng nhập để mở khóa bảng ứng viên nội bộ, Kanban pipeline, và cài đặt CRM.
-                </p>
-                <button
-                  onClick={onOpenAdminAuth}
-                  className="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Unlock className="w-3.5 h-3.5" />
-                  <span>Đăng Nhập Quản Trị</span>
-                </button>
-              </div>
-            )
-          )}
+          ) : null}
         </div>
 
         {/* ── 4. Bottom Footer Actions ── */}
-        <div className="p-3 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40 space-y-2">
-          {/* Dark / Light Mode Switch in Sidebar */}
+        <div className="p-3 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/50 space-y-2">
+          {/* Single Light / Dark Mode Switch with high-contrast readable label */}
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold cursor-pointer transition-all border border-slate-200 dark:border-slate-800 ${
-              darkMode
-                ? 'bg-slate-850 hover:bg-slate-800 text-slate-200'
-                : 'bg-white hover:bg-slate-100 text-slate-700 shadow-2xs'
-            }`}
-            title={darkMode ? 'Chuyển sang Giao diện Sáng (Xanh Dương - Trắng)' : 'Chuyển sang Giao diện Tối (Dark Mode)'}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-2xs"
+            title={darkMode ? 'Chuyển sang Giao diện Sáng' : 'Chuyển sang Giao diện Tối'}
           >
             <div className="flex items-center gap-2">
               {darkMode ? (
@@ -570,27 +538,29 @@ function Sidebar({
             </div>
             {(!collapsed || mobileOpen) && (
               <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
-                darkMode ? 'bg-amber-400/20 text-amber-300' : 'bg-blue-100 text-blue-700'
+                darkMode ? 'bg-slate-700 text-amber-300' : 'bg-blue-50 text-blue-700'
               }`}>
-                {darkMode ? 'Dark' : 'Light'}
+                {darkMode ? 'Tối' : 'Sáng'}
               </span>
             )}
           </button>
+
+          {/* Small subtle Admin Auth link at the bottom of Sidebar */}
           {isAdmin ? (
             <button
               onClick={onAdminLogout}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold border border-rose-200/60 dark:border-rose-900/50 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-1.5 text-[11px] font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              {(!collapsed || mobileOpen) && <span>Đăng Xuất Quản Trị</span>}
+              <LogOut className="w-3 h-3" />
+              {(!collapsed || mobileOpen) && <span>Đăng xuất quản trị</span>}
             </button>
           ) : (
             <button
               onClick={onOpenAdminAuth}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-1.5 text-[11px] font-medium text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5" />
-              {(!collapsed || mobileOpen) && <span>Đăng Nhập Quản Trị</span>}
+              <Lock className="w-3 h-3" />
+              {(!collapsed || mobileOpen) && <span>Đăng nhập quản trị</span>}
             </button>
           )}
 
